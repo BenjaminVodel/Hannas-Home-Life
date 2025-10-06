@@ -1,6 +1,6 @@
 # Hanna's Home Life - My Learning Playground
 
-##Description:
+## Description:
 
 Hanna’s Home Life – My Learning Playground is an app created to showcase all the topics I have learned in the SwiftUI module. This includes working with an MVVM structure, implementing and researching API calls, as well as storing data using SwiftData.
 
@@ -8,7 +8,7 @@ The app design is strongly inspired by anime aesthetics, allowing users to navig
 
 A bullet-point overview with short descriptions of the app’s features can be found in the Features section below.
 
-##Beschreibung:
+## Beschreibung:
 
 Hanna's Home Life - My Learning Playground ist eine App zur Präsentation aller Themeninhalte, welche ich im Modul für SwiftUI gelernt habe.Unter anderem die Nutzung einer MVVM Struktur. Die Einbindung und Recherche eines API-Calls, sowie das Speichern von Daten mittels SwiftData.
 
@@ -16,9 +16,9 @@ Das App-Design selbst orientiert sich stark am Anime Design, in welchem man durc
 
 Eine Stichpunktartige Auflistung, mit kurzer Beschreibung zu den App-Funktionen, folgt unter der Sektion Features.
 
-#Features:
+# Features:
 
-##Primäre App-Funktionen:
+## Primäre App-Funktionen:
 
 - Mehrere Views (mind.3) um meine Fähigkeiten in Navigation, ob über Tabs, NavigationLinks oder Buttons/Swipe Actions, zu beweisen.
 - Einbindung von Swift Data, zur lokalen Speicherung von Daten wie Bildern und NPC Aufgaben.
@@ -32,7 +32,7 @@ Eine Stichpunktartige Auflistung, mit kurzer Beschreibung zu den App-Funktionen,
 - One or more API calls to show that I can read, understand, and implement documentation into the app.  
 - Handling and displaying errors that may occur during API calls or other asynchronous functions, in order to demonstrate crash prevention and proper error handling.
   
-##Sekundäre App-Funktionen:
+## Sekundäre App-Funktionen:
 
 - Visuell Anpassbare NPC und Räumlichkeiten
 - Interaktive, farblich hervorgehobene Objekte
@@ -54,7 +54,7 @@ Eine Stichpunktartige Auflistung, mit kurzer Beschreibung zu den App-Funktionen,
 - Use of helper functions and, if applicable, repositories organized in corresponding folders  
 - A shop for purchasing cosmetic items  
 
-##Vorbehaltene Bonus App-Funktionen:
+## Vorbehaltene Bonus App-Funktionen:
 
 - Mehrsprachige Anzeige von Texten sowohl in der UI, als auch in der Ausgabe von NPC Sprachtexten.
 - Mini Spiel am "MacBook"
