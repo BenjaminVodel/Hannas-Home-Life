@@ -1,0 +1,148 @@
+//
+//  WohnzimmerView.swift
+//  TestAbschlussProjekt
+//
+//  Created by Benjamin Vodel on 04.10.25.
+//
+
+import SwiftUI
+
+struct WohnzimmerView: View {
+    
+    @State private var isBigPinned = false
+    @State private var isMidPinned = false
+    @State private var isSmallPinned = false
+    
+    
+    @State private var bigPicture    = "chloe1"
+    @State private var midPicture   = "chloe3"
+    @State private var smallPicture   = "chloe2"
+    
+    let bigPicOption = ["chloe1", "chloe2", "chloe3"]
+    let midPicOption = ["chloe1", "chloe2", "chloe3"]
+    let smallPicOption = ["chloe1", "chloe2", "chloe3"]
+    
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                Color.black.ignoresSafeArea()
+                
+                ZStack {
+                    Image("livingRoom")
+                        .resizable()
+                    
+                    // --- MACBOOK ---
+                    
+                    SkewedRectangle(leftTop: 10, rightTop: 10, leftBottom: 10, rightBottom: 10)
+                        .stroke(Color.yellow.opacity(0.4), lineWidth: 7)
+                        .frame(width: 80, height: 65)
+                        .position(x: 200, y: 450)
+                        .allowsHitTesting(false)
+                    
+                    NavigationLink(destination: MacBookView()) {
+                        ZStack {
+                            SkewedRectangle(leftTop: 10, rightTop: 10, leftBottom: 10, rightBottom: 10)
+                                .fill(Color.white.opacity(0.3))
+                            
+                        }
+                        .contentShape(
+                            SkewedRectangle(leftTop: 10, rightTop: 10, leftBottom: 10, rightBottom: 10)
+                        )
+                        .frame(width: 80, height: 65)
+                    }
+                    .buttonStyle(.plain)
+                    .position(x: 200, y: 450)
+                   
+                    // ---CHLOE---
+                    Image("chloeKopf")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 50, height: 50)
+                        .position(x: 380, y: 480)
+                    
+                    // --- GIRL  ---
+                        Image("fullGirl")
+                            .resizable()
+                            .scaledToFit()
+                            .position(x: 80, y: 520)
+                            .allowsHitTesting(false)
+                    
+                    // ---BILDERRAHMEN---
+                    Image(bigPicture)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 86, height: 140)
+                        .opacity(isBigPinned ? 1.0 : 0.7)
+                        .clipShape(.rect)
+                        .scaleEffect(isBigPinned ? 1.3 : 1.0)
+                        .animation(.spring(response: 0.3, dampingFraction: 0.5), value: isBigPinned)
+                        .onTapGesture(count: 2) {
+                            isBigPinned.toggle()
+                        }
+                        .position(x: 211, y: 168)
+                    
+                    if isBigPinned == true {
+                        
+                        
+                    }
+                    
+                    Image(midPicture)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 40, height: 64)
+                        .opacity(isMidPinned ? 1.0 : 0.7)
+                        .clipShape(.rect)
+                        .scaleEffect(isMidPinned ? 2.1 : 1.0)
+                        .animation(.spring(response: 0.3, dampingFraction: 0.5), value: isMidPinned)
+                        .onTapGesture(count: 2) {
+                            isMidPinned.toggle()
+                        }
+                        .position(x: 115, y: 149)
+                    
+                    Image(smallPicture)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 30, height: 50)
+                        .opacity(isSmallPinned ? 1.0 : 0.7)
+                        .clipShape(.rect)
+                        .scaleEffect(isSmallPinned ? 3.3 : 1.0)
+                        .animation(.spring(response: 0.3, dampingFraction: 0.5), value: isSmallPinned)
+                        .onTapGesture(count: 2) {
+                            isSmallPinned.toggle()
+                        }
+                        .position(x: 120, y: 237)
+                    
+                
+                    NavigationLink(destination: GirlView()) {
+                        ZStack {
+                            SkewedRectangle(leftTop: 10, rightTop: 10, leftBottom: 10, rightBottom: 10)
+                                .fill(Color.white.opacity(0.3))
+                            
+                        }
+                        .contentShape(
+                            SkewedRectangle(leftTop: 10, rightTop: 10, leftBottom: 10, rightBottom: 10)
+                        )
+                        .frame(width: 100, height: 450)
+                    }
+                    .buttonStyle(.plain)
+                    .position(x: 80, y: 530)
+
+ 
+                    // --- TABBAR SICHTSCHUTZ ---
+                    Rectangle()
+                        .frame(width: 500, height: 80)
+                        .position(x: 200, y: 800)
+                    
+                    Rectangle()
+                        .frame(width: 500, height: 80)
+                        .position(x: 200, y: 30)
+                }
+                .frame(width: 400, height: 800)
+            }
+        }
+    }
+}
+
+#Preview {
+    WohnzimmerView()
+}
