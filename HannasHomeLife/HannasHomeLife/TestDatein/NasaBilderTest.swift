@@ -90,9 +90,7 @@ struct NasaBilderTest: View {
         }
         .task {
             await nasaViewModel.loadPics()
-            if let url = nasaViewModel.currentImageURL {
-                print("🔭 Aktuelle Bild-URL:", url.absoluteString)
-            }
+            
         }
         
     }
