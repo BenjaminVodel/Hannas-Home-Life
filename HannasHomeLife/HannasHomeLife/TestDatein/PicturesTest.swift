@@ -149,7 +149,7 @@ struct PicturesTest: View {
                                             }
                                             Button {
                                                 Task {
-                                                    await nasaViewModel.refresh(count: 12)
+                                                    await nasaViewModel.refresh(count: 9)
                                                 }
                                             } label: {
                                                 Text("Neu laden")
@@ -166,7 +166,7 @@ struct PicturesTest: View {
                         .padding(.top, h * (20/800))
                     }
                     .task {
-                        await nasaViewModel.loadPics(count: 12)
+                        await nasaViewModel.loadPics(count: 9)
                     }
                     .onReceive(timer) { now = $0 }
                 }

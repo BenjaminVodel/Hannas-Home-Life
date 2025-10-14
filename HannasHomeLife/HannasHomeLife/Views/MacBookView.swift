@@ -10,6 +10,7 @@ import SwiftUI
 struct MacBookView: View {
     
     @State private var now = Date()
+    // Jede sek, Signal an Hauptthread, auch während scrollen, sobald View lädt
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     
     
@@ -115,6 +116,7 @@ struct MacBookView: View {
                     .frame(width: 400, height: 800)
                 }
             }
+            //Wenn Signal kommt, bekommt now, neuen Wert
         } .onReceive(timer) { now = $0 }
     }
 }

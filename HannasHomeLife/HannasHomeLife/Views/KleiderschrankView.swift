@@ -15,7 +15,7 @@ struct KleiderschrankView: View {
     @State private var necklaceName = "empty"
     @State private var hatName      = "empty"
     
-    let bodyOption = ["budy1", "budy2", "budy3", "budy4"]
+    let bodyOption = ["body1", "body2", "body3", "budy4"]
     let hairOption = ["hair1", "hair2", "hair3", "hair4"]
     let glassesOption = ["empty", "glasses1", "glasses2", "glasses3", "glasses4"]
     let necklaceOption = ["empty", "necklace1", "necklace2", "necklace3", "necklace4"]

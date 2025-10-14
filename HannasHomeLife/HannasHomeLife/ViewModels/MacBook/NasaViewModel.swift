@@ -8,7 +8,8 @@
 import Foundation
 
 @MainActor
-final class NasaViewModel: ObservableObject {
+
+class NasaViewModel: ObservableObject {
     @Published var images: [NasaImageModel] = []
     @Published var currentIndex: Int = 0
     @Published var errorMessage: String?
@@ -25,8 +26,6 @@ final class NasaViewModel: ObservableObject {
             errorMessage = nil
         } catch {
             errorMessage = "Fehler beim Laden."
-            images = []
-            currentIndex = 0
         }
     }
     func refresh(count: Int = 9) async {

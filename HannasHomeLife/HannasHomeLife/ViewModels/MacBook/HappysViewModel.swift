@@ -11,13 +11,13 @@ import Foundation
 class HappysViewModel: ObservableObject {
     
     @Published var happyPoints: Int = 0
-    
+    // _ wird bei extern Aufruf vm.sale geschrieben
     func sale(_ cost: Int) -> Bool {
            if happyPoints >= cost {
                happyPoints -= cost
                return true
            } else {
-               return false // ❌ nicht genug Happys
+               return false
            }
        }
 

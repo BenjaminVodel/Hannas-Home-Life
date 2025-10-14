@@ -9,11 +9,13 @@ import Foundation
 import SwiftUI
 
 struct SkewedRectangle: Shape {
+    //CGFloat- speziell für Grafiken. Angabe in nachkomma Stellen
     var leftTop: CGFloat
     var rightTop: CGFloat
     var leftBottom: CGFloat
     var rightBottom: CGFloat
     
+    //Erstellt 4 Linien, von link nach rechts, usw, mit closeSubpath wird signalisiert das die Form geschlossen ist
     func path(in rect: CGRect) -> Path {
         var path = Path()
         // Start links oben

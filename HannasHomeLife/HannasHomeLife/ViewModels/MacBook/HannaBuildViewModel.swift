@@ -6,3 +6,10 @@
 //
 
 import Foundation
+
+@MainActor
+
+class HannaBuildViewModel: ObservableObject {
+    
+    
+}

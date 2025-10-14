@@ -37,7 +37,7 @@ struct WohnzimmerView: View {
                         .stroke(Color.yellow.opacity(0.4), lineWidth: 7)
                         .frame(width: 80, height: 65)
                         .position(x: 200, y: 450)
-                        .allowsHitTesting(false)
+                        
                     
                     NavigationLink(destination: MacBookView()) {
                         ZStack {
@@ -45,9 +45,6 @@ struct WohnzimmerView: View {
                                 .fill(Color.white.opacity(0.3))
                             
                         }
-                        .contentShape(
-                            SkewedRectangle(leftTop: 10, rightTop: 10, leftBottom: 10, rightBottom: 10)
-                        )
                         .frame(width: 80, height: 65)
                     }
                     .buttonStyle(.plain)
@@ -65,7 +62,7 @@ struct WohnzimmerView: View {
                             .resizable()
                             .scaledToFit()
                             .position(x: 80, y: 520)
-                            .allowsHitTesting(false)
+                            
                     
                     // ---BILDERRAHMEN---
                     Image(bigPicture)
@@ -119,9 +116,6 @@ struct WohnzimmerView: View {
                                 .fill(Color.white.opacity(0.3))
                             
                         }
-                        .contentShape(
-                            SkewedRectangle(leftTop: 10, rightTop: 10, leftBottom: 10, rightBottom: 10)
-                        )
                         .frame(width: 100, height: 450)
                     }
                     .buttonStyle(.plain)
