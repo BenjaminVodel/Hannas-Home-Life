@@ -5,14 +5,20 @@
 //  Created by Benjamin Vodel on 07.10.25.
 //
 
+
 import SwiftUI
+import SwiftData
 
 struct CartView: View {
+    @Environment(\.modelContext) private var context
+    @Query(filter: #Predicate<ShopItemModel> { $0.isInCart })
+    private var cartItems: [ShopItemModel]
+    
     @EnvironmentObject private var happysViewModel: HappysViewModel
     
     @State private var showHomepage = false
-    @State private var showCart = false
     
+
     @State private var now = Date()
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     
@@ -40,7 +46,6 @@ struct CartView: View {
                         
                         
                         VStack(spacing: h * (30/800)) {
-                            HStack {
                                 ZStack {
                                     VStack {
                                         Button {
@@ -56,16 +61,35 @@ struct CartView: View {
                                             .font(.system(size: h * (25/800)))
                                             .padding(.bottom, h * (4/800))
                                         
-                                        Image(systemName: "cart.fill")
-                                            .font(.system(size: h * (50/800)))
                                         
-                                        Text("Cart")
-                                            .font(.largeTitle)
+                                            Image(systemName: "cart.fill")
+                                                .foregroundStyle(.black)
+                                                .font(.system(size: h * (50/800)))
+                                        
+                                        
+                                       
+                                    
+                                            ScrollView {
+                                                VStack {
+                                                    ForEach(cartItems) { item in
+                                                        Image(item.previewImage)
+                                                            .resizable()
+                                                            .scaledToFill()
+                                                    }
+                                                }
+                                                
+                                        }
+                                        
+                                        
+                                        
                                     }
+                                    
+                                 
                                 }
-                            }
+                            
+                            
                         }
-                        .frame(width: w * (364/400), height: h * (320/800), alignment: .top)
+                        .frame(width: w * (364/400), height: h * (620/800), alignment: .top)
                     }
                     .position(x: w * (200/400), y: h * (320/800))
                 }
@@ -78,4 +102,5 @@ struct CartView: View {
     #Preview {
         CartView()
             .environmentObject(HappysViewModel())
+            .modelContainer(for: ShopItemModel.self, inMemory: true)
     }

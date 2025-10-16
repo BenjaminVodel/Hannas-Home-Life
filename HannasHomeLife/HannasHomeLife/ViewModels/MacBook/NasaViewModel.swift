@@ -28,9 +28,7 @@ class NasaViewModel: ObservableObject {
             errorMessage = "Fehler beim Laden."
         }
     }
-    func refresh(count: Int = 9) async {
-        await loadPics(count: count)
-        }
+   
 
     func nextImage() {
         guard !images.isEmpty else { return }

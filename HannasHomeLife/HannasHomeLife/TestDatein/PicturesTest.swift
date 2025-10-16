@@ -149,7 +149,7 @@ struct PicturesTest: View {
                                             }
                                             Button {
                                                 Task {
-                                                    await nasaViewModel.refresh(count: 9)
+                                                    await nasaViewModel.loadPics(count: 9)
                                                 }
                                             } label: {
                                                 Text("Neu laden")

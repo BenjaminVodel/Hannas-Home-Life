@@ -62,6 +62,7 @@ struct WohnzimmerView: View {
                             .resizable()
                             .scaledToFit()
                             .position(x: 80, y: 520)
+                            .allowsHitTesting(false)
                             
                     
                     // ---BILDERRAHMEN---

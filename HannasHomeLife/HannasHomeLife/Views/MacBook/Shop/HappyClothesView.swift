@@ -6,21 +6,18 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct HappyClothesView: View {
+    @Environment(\.modelContext) private var context
+    @Query private var shopItems: [ShopItemModel]
+    
     @EnvironmentObject private var happysViewModel: HappysViewModel
     
     @State private var showHomepage = false
     @State private var showCart = false
     
-    @State var isSelected = false
-    @State private var selectedItems: Set<String> = []
     
-    let bodyOption = [ "body2P", "body3P", "body4P"]
-    let hairOption = [ "hair2P", "hair3P", "hair4P"]
-    let glassesOption = [ "glasses1P", "glasses2P", "glasses3P", "glasses4P"]
-    let necklaceOption = [ "necklace1P", "necklace2P", "necklace3P", "necklace4P"]
-    let hatOption = [ "beanie1P", "beanie2P", "beanie3P", "beanie4P"]
     
     @State private var now = Date()
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
@@ -39,6 +36,8 @@ struct HappyClothesView: View {
             
             if showHomepage {
                 HomepageView()
+            } else if showCart {
+                CartView()
             } else {
                 
                 ZStack {
@@ -49,160 +48,166 @@ struct HappyClothesView: View {
                         
                         
                         VStack(spacing: h * (30/800)) {
-                                ZStack {
-                                    VStack {
-                                        Button {
-                                            showHomepage = true
-                                        } label: {
-                                            Text("Happy Shop")
-                                                .foregroundStyle(.yellow)
-                                                .font(.system(size: h * (40/800)))
-                                                .padding(.top, h * (40/800))
-                                        }
-                                        
-                                        Text("\(happysViewModel.happyPoints) Happys")
-                                            .font(.system(size: h * (25/800)))
-                                            .padding(.bottom, h * (4/800))
-                                        
-                                        Button {
-                                            showCart = true
-                                        } label: {
-                                            Image(systemName: "cart.fill")
-                                                .foregroundStyle(.black)
-                                                .font(.system(size: h * (50/800)))
-                                        }
-                                        
-                                       
+                            ZStack {
+                                VStack {
+                                    Button {
+                                        showHomepage = true
+                                    } label: {
+                                        Text("Happy Shop")
+                                            .foregroundStyle(.yellow)
+                                            .font(.system(size: h * (40/800)))
+                                            .padding(.top, h * (40/800))
+                                    }
                                     
-                                            ScrollView {
-                                                
-                                                Text("Beanies")
-                                                    .font(.largeTitle)
-                                                
-                                                HStack {
-                                                    ForEach(hatOption, id: \.self) { beanie in
-                                                        Button {
-                                                            if selectedItems.contains(beanie) {
-                                                                selectedItems.remove(beanie)
-                                                            } else {
-                                                                selectedItems.insert(beanie)
-                                                            }
-                                                        } label: {
-                                                            Image(beanie)
-                                                                .resizable()
-                                                                .scaledToFill()
-                                                                .overlay(
-                                                                    RoundedRectangle(cornerRadius: 30)
-                                                                        .stroke( selectedItems.contains(beanie) ? .green : .black, lineWidth: 3)
-                                                                )
-                                                        }
+                                    Text("\(happysViewModel.happyPoints) Happys")
+                                        .font(.system(size: h * (25/800)))
+                                        .padding(.bottom, h * (4/800))
+                                    
+                                    Button {
+                                        showCart = true
+                                    } label: {
+                                        Image(systemName: "cart.fill")
+                                            .foregroundStyle(.black)
+                                            .font(.system(size: h * (50/800)))
+                                    }
+                                    
+                                    ScrollView {
+                                        VStack {
+                                            
+                                            Text("Je Beanie \(ShopItemCategory.beanie.rawValue) Happys")
+                                                .font(.largeTitle)
+                                            
+                                            HStack {
+                                                ForEach(shopItems.filter { $0.category == .beanie }) { item in
+                                                    Button {
+                                                        item.isInCart.toggle()
+                                                        try? context.save()
+                                                    } label: {
+                                                        Image(item.previewImage)
+                                                            .resizable()
+                                                            .scaledToFill()
+                                                            .overlay(
+                                                                RoundedRectangle(cornerRadius: 30)
+                                                                    .stroke(
+                                                                        item.isInCart ? .green : .black,
+                                                                        lineWidth: 3
+                                                                    )
+                                                            )
                                                     }
+                                                    .buttonStyle(.plain)
                                                 }
-                                                
-                                                Text("Hairs")
-                                                    .font(.largeTitle)
-                                                
-                                                HStack {
-                                                    ForEach(hairOption, id: \.self) { hair in
-                                                        Button {
-                                                            if selectedItems.contains(hair) {
-                                                                selectedItems.remove(hair)
-                                                            } else {
-                                                                selectedItems.insert(hair)
-                                                            }
-                                                        } label: {
-                                                            Image(hair)
-                                                                .resizable()
-                                                                .scaledToFill()
-                                                                .overlay(
-                                                                    RoundedRectangle(cornerRadius: 40)
-                                                                        .stroke( selectedItems.contains(hair) ? .green : .black, lineWidth: 3)
-                                                                )
-                                                        }
+                                            }.padding(4)
+                                            
+                                            Text("Je Haare \(ShopItemCategory.hair.rawValue) Happys")
+                                                .font(.largeTitle)
+                                            HStack {
+                                                ForEach(shopItems.filter { $0.category == .hair }) { item in
+                                                    Button {
+                                                        item.isInCart.toggle()
+                                                        try? context.save()
+                                                    } label: {
+                                                        Image(item.previewImage)
+                                                            .resizable()
+                                                            .scaledToFill()
+                                                            .overlay(
+                                                                RoundedRectangle(cornerRadius: 40)
+                                                                    .stroke(
+                                                                        item.isInCart ? .green : .black,
+                                                                        lineWidth: 3
+                                                                    )
+                                                            )
                                                     }
+                                                    .buttonStyle(.plain)
                                                 }
-                                                
-                                                Text("Glasses")
-                                                    .font(.largeTitle)
-                                                
-                                                HStack {
-                                                    ForEach(glassesOption, id: \.self) { glasses in
-                                                        Button {
-                                                            if selectedItems.contains(glasses) {
-                                                                selectedItems.remove(glasses)
-                                                            } else {
-                                                                selectedItems.insert(glasses)
-                                                            }
-                                                        } label: {
-                                                            Image(glasses)
-                                                                .resizable()
-                                                                .scaledToFill()
-                                                                .overlay(
-                                                                    RoundedRectangle(cornerRadius: 30)
-                                                                        .stroke( selectedItems.contains(glasses) ? .green : .black, lineWidth: 3)
-                                                                )
-                                                        }
+                                            }.padding(4)
+                                            
+                                            Text("Je Glasses \(ShopItemCategory.glasses.rawValue) Happys")
+                                                .font(.largeTitle)
+                                            
+                                            HStack {
+                                                ForEach(shopItems.filter { $0.category == .glasses }) { item in
+                                                    Button {
+                                                        item.isInCart.toggle()
+                                                        try? context.save()
+                                                    } label: {
+                                                        Image(item.previewImage)
+                                                            .resizable()
+                                                            .scaledToFill()
+                                                            .overlay(
+                                                                RoundedRectangle(cornerRadius: 30)
+                                                                    .stroke(
+                                                                        item.isInCart ? .green : .black,
+                                                                        lineWidth: 3
+                                                                    )
+                                                            )
                                                     }
+                                                    .buttonStyle(.plain)
                                                 }
-                                                
-                                                Text("Necklaces")
-                                                    .font(.largeTitle)
-                                                
-                                                HStack {
-                                                    ForEach(necklaceOption, id: \.self) { necklace in
-                                                        Button {
-                                                            if selectedItems.contains(necklace) {
-                                                                selectedItems.remove(necklace)
-                                                            } else {
-                                                                selectedItems.insert(necklace)
-                                                            }
-                                                        } label: {
-                                                            Image(necklace)
-                                                                .resizable()
-                                                                .scaledToFill()
-                                                                .overlay(
-                                                                    RoundedRectangle(cornerRadius: 30)
-                                                                        .stroke(selectedItems.contains(necklace) ? .green : .black, lineWidth: 3)
-                                                                )
-                                                        }
+                                            }.padding(4)
+                                            
+                                            Text("Je Necklace \(ShopItemCategory.necklace.rawValue) Happys")
+                                                .font(.largeTitle)
+                                            
+                                            HStack {
+                                                ForEach(shopItems.filter { $0.category == .necklace }) { item in
+                                                    Button {
+                                                        item.isInCart.toggle()
+                                                        try? context.save()
+                                                    } label: {
+                                                        Image(item.previewImage)
+                                                            .resizable()
+                                                            .scaledToFill()
+                                                            .overlay(
+                                                                RoundedRectangle(cornerRadius: 30)
+                                                                    .stroke(
+                                                                        item.isInCart ? .green : .black,
+                                                                        lineWidth: 3
+                                                                    )
+                                                            )
                                                     }
+                                                    .buttonStyle(.plain)
                                                 }
-                                                
-                                                Text("Outfits")
-                                                    .font(.largeTitle)
-                                                
-                                                HStack {
-                                                    ForEach(bodyOption, id: \.self) { body in
-                                                        Button {
-                                                            if selectedItems.contains(body) {
-                                                                selectedItems.remove(body)
-                                                            } else {
-                                                                selectedItems.insert(body)
-                                                            }
-                                                        } label: {
-                                                            Image(body)
-                                                                .resizable()
-                                                                .scaledToFill()
-                                                                .overlay(
-                                                                    RoundedRectangle(cornerRadius: 30)
-                                                                        .stroke( selectedItems.contains(body) ? .green : .black, lineWidth: 3)
-                                                                )
-                                                        }
+                                            }.padding(4)
+                                            
+                                            Text("Je Body \(ShopItemCategory.body.rawValue) Happys")
+                                                .font(.largeTitle)
+                                            
+                                            
+                                            HStack {
+                                                ForEach(shopItems.filter { $0.category == .body }) { item in
+                                                    Button {
+                                                        item.isInCart.toggle()
+                                                        try? context.save()
+                                                    } label: {
+                                                        Image(item.previewImage)
+                                                            .resizable()
+                                                            .scaledToFill()
+                                                            .overlay(
+                                                                RoundedRectangle(cornerRadius: 30)
+                                                                    .stroke(
+                                                                        item.isInCart ? .green : .black,
+                                                                        lineWidth: 3
+                                                                    )
+                                                            )
                                                     }
+                                                    .buttonStyle(.plain)
                                                 }
-                                                
+                                            }.padding(4)
                                         }
-                                        
                                         
                                         
                                     }
                                     
-                                 
+                                    
+                                    
                                 }
+                                
+                                
+                            }
                             
                             
                         }
-                        .frame(width: w * (364/400), height: h * (620/800), alignment: .top)
+                        .frame(width: w * (376/400), height: h * (620/800), alignment: .top)
                     }
                     .position(x: w * (200/400), y: h * (320/800))
                 }
@@ -210,9 +215,11 @@ struct HappyClothesView: View {
         }
     }
 }
-    
-    
-    #Preview {
-        HappyClothesView()
-            .environmentObject(HappysViewModel())
-    }
+
+
+#Preview {
+    HappyClothesView()
+        .environmentObject(HappysViewModel())
+        .environmentObject(ShopViewModel())
+        .modelContainer(for: ShopItemModel.self, inMemory: true)
+}

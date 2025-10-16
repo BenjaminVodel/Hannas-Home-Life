@@ -11,7 +11,7 @@ struct NasaRepository {
     func fetchAstronomyPictures(count: Int) async throws -> [NasaImageModel] {
         var allImages: [NasaImageModel] = []
         
-        // solange wir noch nicht genug Bilder haben
+        
         do {
             while allImages.count < count {
                 let remaining = count - allImages.count

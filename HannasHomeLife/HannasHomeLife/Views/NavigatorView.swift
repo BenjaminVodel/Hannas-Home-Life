@@ -6,8 +6,13 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct NavigatorView: View {
+    
+    @Environment(\.modelContext) private var context 
+    @EnvironmentObject private var shopViewModel: ShopViewModel
+    @EnvironmentObject private var happysViewModel: HappysViewModel
     // GPT KI generiert
     init() {
         let appearance = UITabBarAppearance()
@@ -40,6 +45,16 @@ struct NavigatorView: View {
                         WohnzimmerView()
                     }
                 }
+                
+            }
+            .onAppear {
+                let existing = (try? context.fetch(FetchDescriptor<ShopItemModel>())) ?? []
+                if existing.isEmpty {
+                    for it in shopViewModel.allItems {
+                        context.insert(it)
+                    }
+                    try? context.save()
+                }
             }
             .frame(width: 400, height: 800)
         }
@@ -48,4 +63,6 @@ struct NavigatorView: View {
 
 #Preview {
     NavigatorView()
+        .environmentObject(HappysViewModel())
+        .environmentObject(ShopViewModel())
 }
