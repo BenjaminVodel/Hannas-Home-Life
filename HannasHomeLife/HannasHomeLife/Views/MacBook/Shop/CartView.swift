@@ -16,6 +16,7 @@ struct CartView: View {
     
     @EnvironmentObject private var happysViewModel: HappysViewModel
     
+    
     @State private var showHomepage = false
     
 
@@ -66,8 +67,24 @@ struct CartView: View {
                                                 .foregroundStyle(.black)
                                                 .font(.system(size: h * (50/800)))
                                         
+                                        Text("Gesamtkosten: \(happysViewModel.totalPrice(for: cartItems)) Happys")
+                                            .font(.system(size: h * (25/800)))
                                         
                                        
+                                        Button("Jetzt kaufen") {
+                                            happysViewModel.happyPoints -= happysViewModel.totalPrice(for: cartItems)
+                                            
+                                            for item in cartItems {
+                                                item.isBought = true
+                                                item.isInCart = false
+                                            }
+                                            try? context.save()
+                                            
+                                        }
+                                        .disabled(happysViewModel.totalPrice(for: cartItems) > happysViewModel.happyPoints || cartItems.isEmpty)
+                                        
+                                        
+                                        .font(.system(size: h * (25/800)))
                                     
                                             ScrollView {
                                                 VStack {

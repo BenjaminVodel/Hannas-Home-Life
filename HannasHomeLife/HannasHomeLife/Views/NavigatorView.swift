@@ -48,8 +48,8 @@ struct NavigatorView: View {
                 
             }
             .onAppear {
-                let existing = (try? context.fetch(FetchDescriptor<ShopItemModel>())) ?? []
-                if existing.isEmpty {
+                let savedItems = (try? context.fetch(FetchDescriptor<ShopItemModel>())) ?? []
+                if savedItems.isEmpty {
                     for it in shopViewModel.allItems {
                         context.insert(it)
                     }

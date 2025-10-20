@@ -95,6 +95,7 @@ struct HappyClothesView: View {
                                                             )
                                                     }
                                                     .buttonStyle(.plain)
+                                                    .disabled(item.isBought)
                                                 }
                                             }.padding(4)
                                             
@@ -118,6 +119,7 @@ struct HappyClothesView: View {
                                                             )
                                                     }
                                                     .buttonStyle(.plain)
+                                                    .disabled(item.isBought)
                                                 }
                                             }.padding(4)
                                             
@@ -142,6 +144,7 @@ struct HappyClothesView: View {
                                                             )
                                                     }
                                                     .buttonStyle(.plain)
+                                                    .disabled(item.isBought)
                                                 }
                                             }.padding(4)
                                             
@@ -165,6 +168,7 @@ struct HappyClothesView: View {
                                                                     )
                                                             )
                                                     }
+                                                    .disabled(item.isBought)
                                                     .buttonStyle(.plain)
                                                 }
                                             }.padding(4)
@@ -191,6 +195,7 @@ struct HappyClothesView: View {
                                                             )
                                                     }
                                                     .buttonStyle(.plain)
+                                                    .disabled(item.isBought)
                                                 }
                                             }.padding(4)
                                         }

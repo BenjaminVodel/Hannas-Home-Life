@@ -15,6 +15,7 @@ class ShopItemModel: Identifiable {
     var image: String
     var previewImage: String
     var isInCart: Bool = false
+    var isBought: Bool = false
     var category: ShopItemCategory
     var price: Int { category.rawValue }
     

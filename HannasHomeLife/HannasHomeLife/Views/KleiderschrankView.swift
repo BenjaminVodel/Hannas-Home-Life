@@ -9,7 +9,7 @@ import SwiftUI
 
 struct KleiderschrankView: View {
     
-    @State private var bodyName     = "budy1"
+    @State private var bodyName     = "body1"
     @State private var hairName     = "hair1"
     @State private var glassesName  = "empty"
     @State private var necklaceName = "empty"
@@ -169,4 +169,5 @@ struct KleiderschrankView: View {
 
 #Preview {
     KleiderschrankView()
+        .modelContainer(for: ShopItemModel.self, inMemory: true)
 }

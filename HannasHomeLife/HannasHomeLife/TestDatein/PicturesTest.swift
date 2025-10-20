@@ -10,6 +10,7 @@ import SwiftUI
 struct PicturesTest: View {
     @EnvironmentObject private var happysViewModel: HappysViewModel
     
+    @StateObject private var pexelsViewModel = PexelsViewModel()
     @StateObject private var nasaViewModel = NasaViewModel()
     
     @State private var showHomepage = false
@@ -18,7 +19,7 @@ struct PicturesTest: View {
     
     @State private var now = Date()
     
-    let cols = Array(repeating: GridItem(.flexible()), count: 3)
+    let cols = Array(repeating: GridItem(.flexible(), spacing: 10), count: 3)
     
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     
@@ -55,7 +56,7 @@ struct PicturesTest: View {
                                             Text("Happy Shop")
                                                 .foregroundStyle(.yellow)
                                                 .font(.system(size: h * (40/800)))
-                                                .padding(.top, h * (40/800))
+                                                .padding(.top, h * (20/800))
                                         }
                                         
                                         Text("\(happysViewModel.happyPoints) Happys")
@@ -67,9 +68,21 @@ struct PicturesTest: View {
                                         } label: {
                                             Image(systemName: "cart.fill")
                                                 .foregroundStyle(.black)
-                                                .font(.system(size: h * (50/800)))
+                                                .font(.system(size: h * (40/800)))
                                         }
-                                        Text("NASA-Bilder")
+                                        HStack(spacing: 3) {
+                                            Text("Von")
+                                            Link("Pexels", destination: URL(string: "https://www.pexels.com/de-de/")!)
+                                                .foregroundStyle(.blue)
+                                                .underline()
+                                            Text("zur Verfügung gestellte Fotos")
+                                        }
+                                        .font(.system(size: 20))
+
+                                        TextField("Suchbegriff eingeben", text: $pexelsViewModel.searchTerm)
+                                            .textFieldStyle(.roundedBorder)
+                                            .padding(.horizontal)
+                                            
                                         
                                         if let selectedURL = selectedImageURL {
                                             VStack {
@@ -80,16 +93,16 @@ struct PicturesTest: View {
                                                         image
                                                             .resizable()
                                                             .scaledToFill()
-                                                            .frame(width: w * 0.8, height: h * 0.4)
+                                                            .frame(width: w * 0.6, height: h * 0.4)
                                                             .cornerRadius(15)
                                                             .clipShape(.rect)
                                                     case .empty:
                                                         ProgressView()
-                                                            .frame(width: w * 0.8, height: h * 0.4)
+                                                            .frame(width: w * 0.6, height: h * 0.4)
                                                     case .failure:
                                                         Rectangle()
                                                             .fill(Color.gray)
-                                                            .frame(width: w * 0.8, height: h * 0.4)
+                                                            .frame(width: w * 0.6, height: h * 0.4)
                                                             .overlay(Text("Fehler beim Laden"))
                                                     @unknown default:
                                                         EmptyView()
@@ -99,13 +112,13 @@ struct PicturesTest: View {
                                                 Button("Zurück zu allen Bildern") {
                                                     selectedImageURL = nil
                                                 }
-                                                .padding(.top, 12)
+                                                .padding(.top, 8)
                                                 .font(.system(size: 30))
                                             }
                                         } else {
-                                            LazyVGrid(columns: cols, spacing: h * (10/800)) {
-                                                ForEach(nasaViewModel.images.prefix(9), id: \.id) { image in
-                                                    if let url = URL(string: image.url) {
+                                            LazyVGrid(columns: cols, spacing: 10) {
+                                                ForEach(pexelsViewModel.images, id: \.id) { image in
+                                                    if let url = URL(string: image.src.portrait) {
                                                         Button {
                                                             selectedImageURL = url
                                                         } label: {
@@ -149,11 +162,11 @@ struct PicturesTest: View {
                                             }
                                             Button {
                                                 Task {
-                                                    await nasaViewModel.loadPics(count: 9)
+                                                    await pexelsViewModel.loadPics(count: 9)
                                                 }
                                             } label: {
                                                 Text("Neu laden")
-                                                    .font(.system(size: 30))
+                                                    .font(.system(size: 25))
                                             }
                                         }
                                        
@@ -166,7 +179,7 @@ struct PicturesTest: View {
                         .padding(.top, h * (20/800))
                     }
                     .task {
-                        await nasaViewModel.loadPics(count: 9)
+                        await pexelsViewModel.loadPics(count: 9)
                     }
                     .onReceive(timer) { now = $0 }
                 }

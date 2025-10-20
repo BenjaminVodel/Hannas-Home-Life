@@ -13,7 +13,9 @@ import SwiftData
 class ShopViewModel: ObservableObject {
     
    
-    @Published var cartItems: [ShopItemModel] = []
+    
+    
+    
     
     @Published var allItems: [ShopItemModel] = [
         ShopItemModel(image: "body2", previewImage: "body2P", category: .body),
