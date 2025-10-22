@@ -154,7 +154,7 @@ struct HomepageView: View {
                                     }
                                     
                                     Button("Einlösen") {
-                                        if gutscheinCodeInput == "Happy" { happysViewModel.earn(100) }
+                                        if gutscheinCodeInput == "Happy" { happysViewModel.happyPoints += 100 }
                                         gutscheinCodeInput = ""
                                     }
                                     .font(.system(size: h * (34/800)))
