@@ -6,8 +6,13 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct SchlafzimmerView: View {
+    @EnvironmentObject var outfitViewModel: OutfitViewModel
+    @EnvironmentObject var animationViewModel: AnimationViewModel
+    @Environment(\.modelContext) var context
+    
     var body: some View {
         NavigationStack {
             ZStack {
@@ -24,7 +29,7 @@ struct SchlafzimmerView: View {
                         .stroke(Color.yellow.opacity(0.4), lineWidth: 7)
                         .frame(width: 110, height: 350)
                         .position(x: 80, y: 270)
-                        
+                    
                     
                     NavigationLink(destination: KleiderschrankView()) {
                         ZStack {
@@ -43,7 +48,7 @@ struct SchlafzimmerView: View {
                         .stroke(Color.yellow.opacity(0.4), lineWidth: 7)
                         .frame(width: 200, height: 290)
                         .position(x: 280, y: 150)
-                        
+                    
                     
                     
                     NavigationLink(destination: TeleskopView()) {
@@ -58,25 +63,44 @@ struct SchlafzimmerView: View {
                     .position(x: 280, y: 150)
                     
                     // --- GIRL  ---
-                        Image("fullGirl")
+                    ZStack {
+                        Image(outfitViewModel.selectedBody.image)
                             .resizable()
-                            .scaledToFit()
-                            .position(x: 200, y: 520)
-                            .allowsHitTesting(false)
-                            
-                
+                        Image("head")
+                            .resizable()
+                        Image(animationViewModel.eyesOpen ? "eyesOpen" : "eyesClosed")
+                            .resizable()
+                        Image("mouthClosed")
+                            .resizable()
+                        Image(outfitViewModel.selectedHair.image)
+                            .resizable()
+                        Image(outfitViewModel.selectedGlasses.image)
+                            .resizable()
+                        Image(outfitViewModel.selectedBeanie.image)
+                            .resizable()
+                        Image(outfitViewModel.selectedNecklace.image)
+                            .resizable()
+                    }
+                    .allowsHitTesting(false)
+                    .position(x: 100, y: 400)
+                    .scaledToFit()
+                    .frame(width: 200)
+                    
                     NavigationLink(destination: GirlView()) {
                         ZStack {
                             SkewedRectangle(leftTop: 10, rightTop: 10, leftBottom: 10, rightBottom: 10)
                                 .fill(Color.white.opacity(0.3))
                             
                         }
-                        .frame(width: 100, height: 450)
+                        .frame(width: 100, height: 440)
                     }
                     .buttonStyle(.plain)
-                    .position(x: 200, y: 530)
-
-
+                    .position(x: 195, y: 530)
+                    
+                    
+                    
+                    
+                    
                     // --- TABBAR SICHTSCHUTZ ---
                     Rectangle()
                         .frame(width: 500, height: 80)
@@ -89,9 +113,18 @@ struct SchlafzimmerView: View {
                 .frame(width: 400, height: 800)
             }
         }
+        .onAppear {
+            animationViewModel.startBlinking()
+        }
+        .onDisappear {
+            animationViewModel.stopBlinking()
+        }
     }
 }
 
 #Preview {
     SchlafzimmerView()
+        .environmentObject(AnimationViewModel())
+        .environmentObject(OutfitViewModel())
+        .modelContainer(for: ShopItemModel.self, inMemory: true)
 }

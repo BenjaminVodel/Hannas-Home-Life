@@ -6,8 +6,12 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct WohnzimmerView: View {
+    @EnvironmentObject var outfitViewModel: OutfitViewModel
+    @EnvironmentObject var animationViewModel: AnimationViewModel
+    @Environment(\.modelContext) var context
     
     @State private var isBigPinned = false
     @State private var isMidPinned = false
@@ -37,7 +41,7 @@ struct WohnzimmerView: View {
                         .stroke(Color.yellow.opacity(0.4), lineWidth: 7)
                         .frame(width: 80, height: 65)
                         .position(x: 200, y: 450)
-                        
+                    
                     
                     NavigationLink(destination: MacBookView()) {
                         ZStack {
@@ -49,7 +53,7 @@ struct WohnzimmerView: View {
                     }
                     .buttonStyle(.plain)
                     .position(x: 200, y: 450)
-                   
+                    
                     // ---CHLOE---
                     Image("chloeKopf")
                         .resizable()
@@ -58,12 +62,41 @@ struct WohnzimmerView: View {
                         .position(x: 380, y: 480)
                     
                     // --- GIRL  ---
-                        Image("fullGirl")
+                    
+                    
+                    ZStack {
+                        Image(outfitViewModel.selectedBody.image)
                             .resizable()
-                            .scaledToFit()
-                            .position(x: 80, y: 520)
-                            .allowsHitTesting(false)
+                        Image("head")
+                            .resizable()
+                        Image(animationViewModel.eyesOpen ? "eyesOpen" : "eyesClosed")
+                            .resizable()
+                        Image("mouthClosed")
+                            .resizable()
+                        Image(outfitViewModel.selectedHair.image)
+                            .resizable()
+                        Image(outfitViewModel.selectedGlasses.image)
+                            .resizable()
+                        Image(outfitViewModel.selectedBeanie.image)
+                            .resizable()
+                        Image(outfitViewModel.selectedNecklace.image)
+                            .resizable()
+                    }
+                    .allowsHitTesting(false)
+                    .position(x: 0, y: 400)
+                    .scaledToFit()
+                    .frame(width: 200)
+                    
+                    NavigationLink(destination: GirlView()) {
+                        ZStack {
+                            SkewedRectangle(leftTop: 10, rightTop: 10, leftBottom: 10, rightBottom: 10)
+                                .fill(Color.white.opacity(0.3))
                             
+                        }
+                        .frame(width: 100, height: 450)
+                    }
+                    .buttonStyle(.plain)
+                    .position(x: 95, y: 530)
                     
                     // ---BILDERRAHMEN---
                     Image(bigPicture)
@@ -110,19 +143,10 @@ struct WohnzimmerView: View {
                         }
                         .position(x: 120, y: 237)
                     
-                
-                    NavigationLink(destination: GirlView()) {
-                        ZStack {
-                            SkewedRectangle(leftTop: 10, rightTop: 10, leftBottom: 10, rightBottom: 10)
-                                .fill(Color.white.opacity(0.3))
-                            
-                        }
-                        .frame(width: 100, height: 450)
-                    }
-                    .buttonStyle(.plain)
-                    .position(x: 80, y: 530)
-
- 
+                    
+                    
+                    
+                    
                     // --- TABBAR SICHTSCHUTZ ---
                     Rectangle()
                         .frame(width: 500, height: 80)
@@ -135,9 +159,18 @@ struct WohnzimmerView: View {
                 .frame(width: 400, height: 800)
             }
         }
+        .onAppear {
+            animationViewModel.startBlinking()
+        }
+        .onDisappear {
+            animationViewModel.stopBlinking()
+        }
     }
 }
 
 #Preview {
     WohnzimmerView()
+        .environmentObject(AnimationViewModel())
+        .environmentObject(OutfitViewModel())
+        .modelContainer(for: ShopItemModel.self, inMemory: true)
 }

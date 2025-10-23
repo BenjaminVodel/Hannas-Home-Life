@@ -6,23 +6,13 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct KleiderschrankView: View {
     
-    @State private var bodyName     = "body1"
-    @State private var hairName     = "hair1"
-    @State private var glassesName  = "empty"
-    @State private var necklaceName = "empty"
-    @State private var hatName      = "empty"
-    
-    let bodyOption = ["body1", "body2", "body3", "budy4"]
-    let hairOption = ["hair1", "hair2", "hair3", "hair4"]
-    let glassesOption = ["empty", "glasses1", "glasses2", "glasses3", "glasses4"]
-    let necklaceOption = ["empty", "necklace1", "necklace2", "necklace3", "necklace4"]
-    let hatOption = ["empty", "beanie1", "beanie2", "beanie3", "beanie4"]
-    
-    
-    
+    @EnvironmentObject var outfitViewModel: OutfitViewModel
+    @EnvironmentObject var animationViewModel: AnimationViewModel
+    @Environment(\.modelContext) var context
     
     var body: some View {
         NavigationStack {
@@ -38,120 +28,98 @@ struct KleiderschrankView: View {
                         .position(x: 165, y: 270)
                     
                     // --- BEANIE ---
-                    
-                    Picker("Körper wählen", selection: $hatName) {
-                        ForEach(hatOption, id: \.self) { option in
-                            Text(option.capitalized)
-                                .tag(option)
+                    Picker("Hut wählen", selection: $outfitViewModel.selectedBeanie) {
+                        ForEach(outfitViewModel.availableBeanies, id: \.id) { item in
+                            Text(item.image.capitalized).tag(item)
                         }
+                    }
+                    .onChange(of: outfitViewModel.selectedBeanie) { newItem in
+                        outfitViewModel.select(item: newItem)
                     }
                     .frame(width: 175)
                     .tint(.white)
                     .pickerStyle(.menu)
                     .position(x: 160, y: 180)
                     
-                    
-                   
-                    
                     // --- HAIR ---
-                    
-                    Picker("Körper wählen", selection: $hairName) {
-                        ForEach(hairOption, id: \.self) { option in
-                            Text(option.capitalized)
-                                .tag(option)
+                    Picker("Haare wählen", selection: $outfitViewModel.selectedHair) {
+                        ForEach(outfitViewModel.availableHairs, id: \.id) { item in
+                            Text(item.image.capitalized).tag(item)
                         }
+                    }
+                    .onChange(of: outfitViewModel.selectedHair) { newItem in
+                        outfitViewModel.select(item: newItem)
                     }
                     .frame(width: 175)
                     .tint(.white)
                     .pickerStyle(.menu)
                     .position(x: 165, y: 240)
                     
-                    
                     // --- GLASSES ---
-                    
-                    Picker("Körper wählen", selection: $glassesName) {
-                        ForEach(glassesOption, id: \.self) { option in
-                            Text(option.capitalized)
-                                .tag(option)
+                    Picker("Brille wählen", selection: $outfitViewModel.selectedGlasses) {
+                        ForEach(outfitViewModel.availableGlasses, id: \.id) { item in
+                            Text(item.image.capitalized).tag(item)
                         }
+                    }
+                    .onChange(of: outfitViewModel.selectedGlasses) { newItem in
+                        outfitViewModel.select(item: newItem)
                     }
                     .frame(width: 175)
                     .tint(.white)
-                    .background(.black)
                     .pickerStyle(.menu)
                     .position(x: 165, y: 300)
                     
                     // --- NECKLACE ---
-                    
-                    Picker("Körper wählen", selection: $necklaceName) {
-                        ForEach(necklaceOption, id: \.self) { option in
-                            Text(option.capitalized)
-                                .tag(option)
+                    Picker("Kette wählen", selection: $outfitViewModel.selectedNecklace) {
+                        ForEach(outfitViewModel.availableNecklaces, id: \.id) { item in
+                            Text(item.image.capitalized).tag(item)
                         }
+                    }
+                    .onChange(of: outfitViewModel.selectedNecklace) { newItem in
+                        outfitViewModel.select(item: newItem)
                     }
                     .frame(width: 175)
                     .tint(.white)
                     .pickerStyle(.menu)
                     .position(x: 165, y: 360)
                     
-                    
                     // --- BODY ---
-                    
-                    Picker("Körper wählen", selection: $bodyName) {
-                        ForEach(bodyOption, id: \.self) { option in
-                            Text(option.capitalized)
-                                .tag(option)
+                    Picker("Körper wählen", selection: $outfitViewModel.selectedBody) {
+                        ForEach(outfitViewModel.availableBodies, id: \.id) { item in
+                            Text(item.image.capitalized).tag(item)
                         }
+                    }
+                    .onChange(of: outfitViewModel.selectedBody) { newItem in
+                        outfitViewModel.select(item: newItem)
                     }
                     .frame(width: 175)
                     .tint(.white)
                     .pickerStyle(.menu)
                     .position(x: 165, y: 420)
                     
-                    
-                    
-                    Image(bodyName)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 215)
-                        .position(x: 330, y: 520)
-                    Image("head")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 215)
-                        .position(x: 330, y: 520)
-                    Image(glassesName)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 215)
-                        .position(x: 330, y: 520)
-                    Image(hairName)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 215)
-                        .position(x: 330, y: 520)
-                    Image("eyesOpen")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 215)
-                        .position(x: 330, y: 520)
-                    Image("mouthOpen")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 215)
-                        .position(x: 330, y: 520)
-                    Image(necklaceName)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 215)
-                        .position(x: 330, y: 520)
-                    Image(hatName)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 215)
-                        .position(x: 330, y: 520)
-                    
-
+                    // --- OUTFIT BILDER ---
+                    ZStack {
+                        
+                        Image(outfitViewModel.selectedBody.image)
+                            .resizable()
+                        Image("head")
+                            .resizable()
+                        Image(outfitViewModel.selectedGlasses.image)
+                            .resizable()
+                        Image(outfitViewModel.selectedHair.image)
+                            .resizable()
+                        Image(animationViewModel.eyesOpen ? "eyesOpen" : "eyesClosed")
+                            .resizable()
+                        Image("mouthClosed")
+                            .resizable()
+                        Image(outfitViewModel.selectedNecklace.image)
+                            .resizable()
+                        Image(outfitViewModel.selectedBeanie.image)
+                            .resizable()
+                    }
+                    .scaledToFit()
+                    .frame(width: 215)
+                    .position(x: 330, y: 520)
                     // --- TABBAR SICHTSCHUTZ ---
                     Rectangle()
                         .frame(width: 500, height: 80)
@@ -164,10 +132,19 @@ struct KleiderschrankView: View {
                 .frame(width: 400, height: 800)
             }
         }
+        .onAppear {
+            outfitViewModel.loadAvailableItems()
+            animationViewModel.startBlinking()
+        }
+        .onDisappear {
+            animationViewModel.stopBlinking()
+        }
+       
     }
 }
-
 #Preview {
     KleiderschrankView()
+        .environmentObject(AnimationViewModel())
+        .environmentObject(OutfitViewModel())
         .modelContainer(for: ShopItemModel.self, inMemory: true)
 }

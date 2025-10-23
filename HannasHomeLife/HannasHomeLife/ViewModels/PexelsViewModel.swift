@@ -21,7 +21,8 @@ class PexelsViewModel: ObservableObject {
             images = fetched
             errorMessage = nil
         } catch {
-            errorMessage = "Fehler beim Laden von Bildern."
+            errorMessage = "Fehler beim Laden der Bildern."
+            print("Fehler beim Laden der Bilder: \(error.localizedDescription)")
         }
     }
 }

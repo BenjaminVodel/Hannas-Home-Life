@@ -12,13 +12,29 @@ import SwiftData
 struct HannasHomeLifeApp: App {
     @StateObject private var shopViewModel = ShopViewModel()
     @StateObject private var happysViewModel = HappysViewModel()
+    @StateObject private var animationViewModel = AnimationViewModel()
+    @StateObject private var outfitViewModel: OutfitViewModel
+    init() {
+        do {
+            let container = try ModelContainer(for: ShopItemModel.self)
+            _outfitViewModel = StateObject(wrappedValue: OutfitViewModel(context: container.mainContext))
+            self.container = container
+        } catch {
+            fatalError(AppError.modelCreationFailed.rawValue)
+        }
+    }
+
+    let container: ModelContainer
 
     var body: some Scene {
         WindowGroup {
             NavigatorView()
                 .environmentObject(shopViewModel)
                 .environmentObject(happysViewModel)
-                .modelContainer(for: [ShopItemModel.self])
+                .environmentObject(animationViewModel)
+                .environmentObject(outfitViewModel)
+                .modelContext(container.mainContext)
         }
+        .modelContainer(container)
     }
 }

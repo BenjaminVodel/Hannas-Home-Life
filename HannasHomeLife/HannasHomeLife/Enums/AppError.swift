@@ -7,7 +7,8 @@
 
 import Foundation
 
-enum HTTPError: String, Error {
+enum AppError: String, Error {
     case invalidURL = "Ungültige URL."
     case fetchFailed = "Daten laden fehlgeschlagen."
+    case modelCreationFailed = "ModelContainer konnte nicht erstellt werden."
 }

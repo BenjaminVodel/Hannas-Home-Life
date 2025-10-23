@@ -25,7 +25,8 @@ class NasaViewModel: ObservableObject {
             currentIndex = 0
             errorMessage = nil
         } catch {
-            errorMessage = "Fehler beim Laden."
+            print("Fehler beim Laden der Bilder: \(error.localizedDescription)")
+            errorMessage = "Fehler beim Laden der Bilder."
         }
     }
    

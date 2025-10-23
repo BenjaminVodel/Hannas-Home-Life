@@ -18,7 +18,8 @@ struct NasaRepository {
                 let urlString = "https://api.nasa.gov/planetary/apod?api_key=\(ApiKey.nasaKey.rawValue)&count=\(remaining)&thumbs=True"
                 
                 guard let url = URL(string: urlString) else {
-                    throw HTTPError.invalidURL
+                    print("Ungültige URL: \(urlString)")
+                    throw AppError.invalidURL
                 }
                 
                 
@@ -26,7 +27,7 @@ struct NasaRepository {
                 
                 if let http = response as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
                     print("Serverfehler: \(http.statusCode)")
-                    throw HTTPError.fetchFailed
+                    throw AppError.fetchFailed
                 }
                 
                 let decoded = try JSONDecoder().decode([NasaImageModel].self, from: data)
@@ -40,8 +41,8 @@ struct NasaRepository {
                 allImages.append(contentsOf: validImages)
             }
         } catch {
-            print("Fehler beim Laden oder Dekodieren", error)
-            throw HTTPError.fetchFailed
+            print("Fehler beim Laden oder Dekodieren:", error.localizedDescription)
+            throw AppError.fetchFailed
         }
         
         return Array(allImages.prefix(count))

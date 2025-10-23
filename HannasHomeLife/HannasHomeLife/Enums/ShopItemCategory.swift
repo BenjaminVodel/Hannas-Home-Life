@@ -13,6 +13,4 @@ enum ShopItemCategory: Int, Codable {
     case hair = 30
     case glasses = 25
     case necklace = 20
-    case dogItem = 15
-    case picture = 10
 }
