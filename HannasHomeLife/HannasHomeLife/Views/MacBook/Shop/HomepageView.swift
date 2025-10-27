@@ -42,7 +42,7 @@ struct HomepageView: View {
             } else if showDeals {
                 HappyDealsView()
             } else if showPictures {
-                PicturesTest()
+                HappyPicturesView()
             } else if showClothes {
                 HappyClothesView()
         } else {
@@ -154,8 +154,8 @@ struct HomepageView: View {
                                     }
                                     
                                     Button("Einlösen") {
-                                        if gutscheinCodeInput == "Happy" { happysViewModel.happyPoints += 100 }
-                                        gutscheinCodeInput = ""
+                                        happysViewModel.applyGutschein(code: gutscheinCodeInput)
+                                           gutscheinCodeInput = ""
                                     }
                                     .font(.system(size: h * (34/800)))
                                     .padding(.vertical, h * (40/800))

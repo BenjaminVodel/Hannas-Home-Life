@@ -74,7 +74,7 @@ struct HappyClothesView: View {
                                     ScrollView {
                                         VStack {
                                             
-                                            Text("Je Beanie \(ShopItemCategory.beanie.rawValue) Happys")
+                                            Text("Je Beanie \(ClothesItemCategory.beanie.rawValue) Happys")
                                                 .font(.largeTitle)
                                             
                                             HStack {
@@ -99,7 +99,7 @@ struct HappyClothesView: View {
                                                 }
                                             }.padding(4)
                                             
-                                            Text("Je Haare \(ShopItemCategory.hair.rawValue) Happys")
+                                            Text("Je Haare \(ClothesItemCategory.hair.rawValue) Happys")
                                                 .font(.largeTitle)
                                             HStack {
                                                 ForEach(shopItems.filter { $0.category == .hair }) { item in
@@ -123,7 +123,7 @@ struct HappyClothesView: View {
                                                 }
                                             }.padding(4)
                                             
-                                            Text("Je Glasses \(ShopItemCategory.glasses.rawValue) Happys")
+                                            Text("Je Glasses \(ClothesItemCategory.glasses.rawValue) Happys")
                                                 .font(.largeTitle)
                                             
                                             HStack {
@@ -148,7 +148,7 @@ struct HappyClothesView: View {
                                                 }
                                             }.padding(4)
                                             
-                                            Text("Je Necklace \(ShopItemCategory.necklace.rawValue) Happys")
+                                            Text("Je Necklace \(ClothesItemCategory.necklace.rawValue) Happys")
                                                 .font(.largeTitle)
                                             
                                             HStack {
@@ -173,7 +173,7 @@ struct HappyClothesView: View {
                                                 }
                                             }.padding(4)
                                             
-                                            Text("Je Body \(ShopItemCategory.body.rawValue) Happys")
+                                            Text("Je Body \(ClothesItemCategory.body.rawValue) Happys")
                                                 .font(.largeTitle)
                                             
                                             

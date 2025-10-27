@@ -16,10 +16,11 @@ class PexelsViewModel: ObservableObject {
     private let repository = PexelsRepository()
     
     func loadPics(count: Int = 9) async {
+        errorMessage = nil
         do {
             let fetched = try await repository.fetchPexelsPictures(searchTerm: searchTerm, count: count)
             images = fetched
-            errorMessage = nil
+           
         } catch {
             errorMessage = "Fehler beim Laden der Bildern."
             print("Fehler beim Laden der Bilder: \(error.localizedDescription)")

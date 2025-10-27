@@ -17,6 +17,10 @@ class HappysViewModel: ObservableObject {
     func totalPrice(for items: [ShopItemModel]) -> Int {
         items.reduce(0) { $0 + $1.price }
     }
+    func applyGutschein(code: String) {
+        if code == "Happy" {
+            happyPoints += 100
+        }
+    }
    
    }
-

@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum ShopItemCategory: Int, Codable {
+enum ClothesItemCategory: Int, Codable {
     case body = 70
     case beanie = 45
     case hair = 30
