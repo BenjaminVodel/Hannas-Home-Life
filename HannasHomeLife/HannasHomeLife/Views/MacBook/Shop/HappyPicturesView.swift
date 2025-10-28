@@ -9,7 +9,7 @@ import SwiftUI
 
 struct HappyPicturesView: View {
     @EnvironmentObject private var happysViewModel: HappysViewModel
-    
+    @EnvironmentObject var wallPicturesViewModel: WallPicturesViewModel
     @StateObject private var pexelsViewModel = PexelsViewModel()
     @StateObject private var nasaViewModel = NasaViewModel()
     
@@ -85,15 +85,15 @@ struct HappyPicturesView: View {
                                     }
                                 } label: {
                                     Text("Neu laden")
-                                        .font(.system(size: 25))
-                                        .padding(.top, 2)
+                                        .font(.system(size: 20))
+                                        
                                 }
                             } else {
                                 Button("Zurück zu allen Bildern") {
                                     selectedImageURL = nil
                                 }
-                                .font(.system(size: 25))
-                                .padding(.top, 2)
+                                .font(.system(size: 20))
+                                
                             }
 
                             if let selectedURL = selectedImageURL {
@@ -106,22 +106,48 @@ struct HappyPicturesView: View {
                                             image
                                                 .resizable()
                                                 .scaledToFill()
-                                                .frame(width: w * 0.6, height: h * 0.45)
+                                                .frame(width: w * 0.5, height: h * 0.4)
                                                 .cornerRadius(15)
                                                 .clipShape(.rect)
                                         case .empty:
                                             ProgressView()
-                                                .frame(width: w * 0.6, height: h * 0.45)
+                                                .frame(width: w * 0.5, height: h * 0.4)
                                         case .failure:
                                             Rectangle()
                                                 .fill(Color.gray)
-                                                .frame(width: w * 0.6, height: h * 0.45)
+                                                .frame(width: w * 0.5, height: h * 0.4)
                                                 .overlay(Text("Fehler beim Laden"))
                                         @unknown default:
                                             EmptyView()
                                         }
                                     }
                                 }
+                                Text("Für 10 Happys, Bild kaufen.")
+                                
+                                HStack(spacing: 20) {
+                                    Button("Klein") {
+                                        happysViewModel.happyPoints -= 10
+                                        wallPicturesViewModel.buyPicture(imageURL: selectedURL.absoluteString, category: "small")
+                                    }
+                                    .disabled(selectedImageURL == nil || wallPicturesViewModel.smallPicture == selectedURL.absoluteString)
+                                    .buttonStyle(.borderedProminent)
+
+                                    Button("Mittel") {
+                                        happysViewModel.happyPoints -= 10
+                                        wallPicturesViewModel.buyPicture(imageURL: selectedURL.absoluteString, category: "mid")
+                                    }
+                                    .disabled(selectedImageURL == nil || wallPicturesViewModel.midPicture == selectedURL.absoluteString)
+                                    .buttonStyle(.borderedProminent)
+
+                                    Button("Groß") {
+                                        happysViewModel.happyPoints -= 10
+                                        wallPicturesViewModel.buyPicture(imageURL: selectedURL.absoluteString, category: "big")
+                                    }
+                                    .disabled(selectedImageURL == nil || wallPicturesViewModel.bigPicture == selectedURL.absoluteString)
+                                    .buttonStyle(.borderedProminent)
+                                }
+                                
+                                
                             } else {
                                 
                                 TextField("Suchbegriff eingeben", text: $pexelsViewModel.searchTerm)
@@ -195,4 +221,5 @@ struct HappyPicturesView: View {
 #Preview {
     HappyPicturesView()
         .environmentObject(HappysViewModel())
+        .environmentObject(WallPicturesViewModel())
 }

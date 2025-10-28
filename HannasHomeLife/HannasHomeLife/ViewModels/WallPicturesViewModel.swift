@@ -6,15 +6,25 @@
 //
 
 import Foundation
-
-@MainActor
+import SwiftUI
 
 class WallPicturesViewModel: ObservableObject {
     
-    @Published var picture: String = ""
-    @Published var bigPictures: [WallPicturesModel] = []
-    @Published var midPictures: [WallPicturesModel] = []
-    @Published var smallPictures: [WallPicturesModel] = []
+    @AppStorage("smallPicture") var smallPicture: String = ""
+    @AppStorage("midPicture") var midPicture: String = ""
+    @AppStorage("bigPicture") var bigPicture: String = ""
     
     
+    func buyPicture(imageURL: String, category: String) {
+        switch category {
+        case "small":
+            smallPicture = imageURL
+        case "mid":
+            midPicture = imageURL
+        case "big":
+            bigPicture = imageURL
+        default:
+            break
+        }
+    }
 }

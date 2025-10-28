@@ -15,6 +15,7 @@ struct NavigatorView: View {
     @EnvironmentObject private var happysViewModel: HappysViewModel
     @EnvironmentObject var animationViewModel: AnimationViewModel
     @EnvironmentObject var outfitViewModel: OutfitViewModel
+    @EnvironmentObject var wallPicturesViewModel: WallPicturesViewModel
     // GPT KI generiert
     init() {
         let appearance = UITabBarAppearance()
@@ -69,5 +70,6 @@ struct NavigatorView: View {
         .environmentObject(ShopViewModel())
         .environmentObject(AnimationViewModel())
         .environmentObject(OutfitViewModel())
+        .environmentObject(WallPicturesViewModel())
         .modelContainer(for: ShopItemModel.self, inMemory: true)
 }

@@ -12,6 +12,7 @@ import SwiftData
 struct HannasHomeLifeApp: App {
     @StateObject private var shopViewModel = ShopViewModel()
     @StateObject private var happysViewModel = HappysViewModel()
+    @StateObject private var wallPicturesViewModel = WallPicturesViewModel()
     @StateObject private var animationViewModel = AnimationViewModel()
     @StateObject private var outfitViewModel: OutfitViewModel
     init() {
@@ -33,6 +34,7 @@ struct HannasHomeLifeApp: App {
                 .environmentObject(happysViewModel)
                 .environmentObject(animationViewModel)
                 .environmentObject(outfitViewModel)
+                .environmentObject(wallPicturesViewModel)
                 .modelContext(container.mainContext)
         }
         .modelContainer(container)

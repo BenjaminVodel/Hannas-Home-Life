@@ -11,11 +11,12 @@ import SwiftData
 @Model
 class ShopItemModel: Identifiable {
     
-    let id: UUID = UUID()
+    var id: UUID = UUID()
     var image: String
     var previewImage: String
     var isInCart: Bool = false
     var isBought: Bool = false
+    var isEquipped: Bool = false
     var category: ClothesItemCategory
     var price: Int { category.rawValue }
     
@@ -30,6 +31,7 @@ class ShopItemModel: Identifiable {
         self.previewImage = previewImage
         self.isInCart = isInCart
         self.isBought = isBought
+        self.isEquipped = isEquipped
         self.category = category
     }
     

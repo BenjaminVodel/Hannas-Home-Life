@@ -11,6 +11,7 @@ import SwiftData
 struct WohnzimmerView: View {
     @EnvironmentObject var outfitViewModel: OutfitViewModel
     @EnvironmentObject var animationViewModel: AnimationViewModel
+    @EnvironmentObject var wallPicturesViewModel: WallPicturesViewModel
     @Environment(\.modelContext) var context
     
     @State private var isBigPinned = false
@@ -99,27 +100,46 @@ struct WohnzimmerView: View {
                     .position(x: 95, y: 530)
                     
                     // ---BILDERRAHMEN---
-                    Image(bigPicture)
-                        .resizable()
-                        .scaledToFill()
+                    AsyncImage(url: URL(string: wallPicturesViewModel.bigPicture)) { image in
+                        image
+                            .resizable()
+                            .scaledToFill()
+                    } placeholder: {
+                        Image("chloe1")
+                            .resizable()
+                            .scaledToFill()
+                    }
                         .frame(width: 86, height: 140)
                         .opacity(isBigPinned ? 1.0 : 0.8)
                         .clipShape(.rect)
-                        .scaleEffect(isBigPinned ? 1.3 : 1.0)
+                        .scaleEffect(isBigPinned ? 1.2 : 1.0)
                         .animation(.spring(response: 0.3, dampingFraction: 0.5), value: isBigPinned)
                         .onTapGesture(count: 2) {
                             isBigPinned.toggle()
                         }
                         .position(x: 211, y: 168)
-                    
-                    if isBigPinned == true {
-                        
-                        
+                    if isBigPinned {
+                        if wallPicturesViewModel.bigPicture != "" {
+                            Button("Entfernen") {
+                                wallPicturesViewModel.bigPicture = ""
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .tint(.red)
+                            .position(x: 211, y: 240)
+
+                        }
                     }
+                
                     
-                    Image(midPicture)
-                        .resizable()
-                        .scaledToFill()
+                    AsyncImage(url: URL(string: wallPicturesViewModel.midPicture)) { image in
+                        image
+                            .resizable()
+                            .scaledToFill()
+                    } placeholder: {
+                        Image("chloe3")
+                            .resizable()
+                            .scaledToFill()
+                    }
                         .frame(width: 40, height: 64)
                         .opacity(isMidPinned ? 1.0 : 0.8)
                         .clipShape(.rect)
@@ -130,9 +150,26 @@ struct WohnzimmerView: View {
                         }
                         .position(x: 115, y: 149)
                     
-                    Image(smallPicture)
-                        .resizable()
-                        .scaledToFill()
+                    if isMidPinned {
+                        if wallPicturesViewModel.midPicture != "" {
+                            Button("Entfernen") {
+                                wallPicturesViewModel.midPicture = ""
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .tint(.red)
+                            .position(x: 115, y: 200)
+                        }
+                    }
+                    
+                    AsyncImage(url: URL(string: wallPicturesViewModel.smallPicture)) { image in
+                        image
+                            .resizable()
+                            .scaledToFill()
+                    } placeholder: {
+                        Image("chloe2")
+                            .resizable()
+                            .scaledToFill()
+                    }
                         .frame(width: 30, height: 50)
                         .opacity(isSmallPinned ? 1.0 : 0.8)
                         .clipShape(.rect)
@@ -142,11 +179,18 @@ struct WohnzimmerView: View {
                             isSmallPinned.toggle()
                         }
                         .position(x: 120, y: 237)
+                    if isSmallPinned {
+                        if wallPicturesViewModel.smallPicture != "" {
+                            Button("Entfernen") {
+                                wallPicturesViewModel.smallPicture = ""
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .tint(.red)
+                            .position(x: 120, y: 310)
+                        }
+                    }
                     
-                    
-                    
-                    
-                    
+
                     // --- TABBAR SICHTSCHUTZ ---
                     Rectangle()
                         .frame(width: 500, height: 80)
@@ -172,5 +216,6 @@ struct WohnzimmerView: View {
     WohnzimmerView()
         .environmentObject(AnimationViewModel())
         .environmentObject(OutfitViewModel())
+        .environmentObject(WallPicturesViewModel())
         .modelContainer(for: ShopItemModel.self, inMemory: true)
 }
