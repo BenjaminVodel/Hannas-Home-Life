@@ -97,16 +97,16 @@ struct HappyPicturesView: View {
                                             image
                                                 .resizable()
                                                 .scaledToFill()
-                                                .frame(width: w * 0.5, height: h * 0.4)
+                                                .frame(width: w * 0.45, height: h * 0.38)
                                                 .cornerRadius(15)
                                                 .clipShape(.rect)
                                         case .empty:
                                             ProgressView()
-                                                .frame(width: w * 0.5, height: h * 0.4)
+                                                .frame(width: w * 0.45, height: h * 0.38)
                                         case .failure:
                                             Rectangle()
                                                 .fill(Color.gray)
-                                                .frame(width: w * 0.5, height: h * 0.4)
+                                                .frame(width: w * 0.45, height: h * 0.38)
                                                 .overlay(Text("Fehler beim Laden"))
                                         @unknown default:
                                             EmptyView()
@@ -137,85 +137,66 @@ struct HappyPicturesView: View {
                                     .disabled(selectedImageURL == nil || wallPicturesViewModel.bigPicture == selectedURL.absoluteString)
                                     .buttonStyle(.borderedProminent)
                                 }
-                                
-                                if let message = pexelsViewModel.errorMessage {
-                                    VStack(spacing: 12) {
-                                        Text(message)
-                                            .font(.title3)
-                                            .multilineTextAlignment(.center)
-                                            .padding()
-
-                                        Button("Erneut versuchen") {
-                                            Task {
-                                                await pexelsViewModel.loadPics(count: 9)
-                                            }
-                                        }
-                                        .buttonStyle(.borderedProminent)
-                                    }
-                                } else if pexelsViewModel.images.isEmpty {
-                                    VStack(spacing: 12) {
-                                        Text("Keine Bilder gefunden.")
-                                            .font(.title3)
-                                        
-                                        Button("Neu laden") {
-                                            Task {
-                                                await pexelsViewModel.loadPics(count: 9)
-                                            }
-                                        }
-                                        .buttonStyle(.borderedProminent)
-                                    }
-                                }
                             } else {
                                 TextField("Suchbegriff eingeben", text: $pexelsViewModel.searchTerm)
                                     .textFieldStyle(.roundedBorder)
                                     .padding(.horizontal, 10)
                                 
-                                LazyVGrid(columns: cols, spacing: 2) {
-                                    ForEach(pexelsViewModel.images, id: \.id) { image in
-                                        if let url = URL(string: image.src.portrait) {
-                                            Button {
-                                                selectedImageURL = url
-                                            } label: {
-                                                ZStack {
-                                                    Rectangle()
-                                                        .fill(Color.gray.opacity(0.15))
-                                                        .frame(width: w * 0.22, height: w * 0.22)
-                                                        .cornerRadius(10)
-                                                    
-                                                    AsyncImage(url: url) { phase in
-                                                        switch phase {
-                                                        case .success(let image):
-                                                            image
-                                                                .resizable()
-                                                                .scaledToFill()
-                                                                .frame(width: w * 0.22, height: w * 0.22)
-                                                                .cornerRadius(10)
-                                                        case .empty:
-                                                            ProgressView()
-                                                                .frame(width: w * 0.22, height: w * 0.22)
-                                                        case .failure:
-                                                            Rectangle()
-                                                                .fill(.gray)
-                                                                .frame(width: w * 0.22, height: w * 0.22)
-                                                                .cornerRadius(10)
-                                                                .overlay(Image(systemName: "xmark")
-                                                                    .foregroundStyle(.white))
-                                                        @unknown default:
-                                                            EmptyView()
+                                if pexelsViewModel.errorMessage != nil || pexelsViewModel.images.isEmpty {
+                                    
+                                    VStack(spacing: 12) {
+                                        if let massage = pexelsViewModel.errorMessage {
+                                            Text(massage)
+                                                .font(.system(size: 20))
+                                        }
+                                    }
+                                } else {
+                                    LazyVGrid(columns: cols, spacing: 15) {
+                                        ForEach(pexelsViewModel.images, id: \.id) { image in
+                                            if let url = URL(string: image.src.portrait) {
+                                                Button {
+                                                    selectedImageURL = url
+                                                } label: {
+                                                    ZStack {
+                                                        Rectangle()
+                                                            .fill(Color.gray.opacity(0.15))
+                                                            .frame(width: w * 0.22, height: w * 0.22)
+                                                            .cornerRadius(10)
+                                                        
+                                                        AsyncImage(url: url) { phase in
+                                                            switch phase {
+                                                            case .success(let image):
+                                                                image
+                                                                    .resizable()
+                                                                    .scaledToFill()
+                                                                    .frame(width: w * 0.22, height: w * 0.22)
+                                                                    .cornerRadius(10)
+                                                            case .empty:
+                                                                ProgressView()
+                                                                    .frame(width: w * 0.22, height: w * 0.22)
+                                                            case .failure:
+                                                                Rectangle()
+                                                                    .fill(.gray)
+                                                                    .frame(width: w * 0.22, height: w * 0.22)
+                                                                    .cornerRadius(10)
+                                                                    .overlay(Image(systemName: "xmark")
+                                                                        .foregroundStyle(.white))
+                                                            @unknown default:
+                                                                EmptyView()
+                                                            }
                                                         }
                                                     }
                                                 }
+                                                .buttonStyle(.plain)
+                                            } else {
+                                                Rectangle()
+                                                    .fill(Color.gray.opacity(0.3))
+                                                    .frame(width: w * 0.22, height: w * 0.22)
+                                                    .cornerRadius(10)
                                             }
-                                            .buttonStyle(.plain)
-                                        } else {
-                                            Rectangle()
-                                                .fill(Color.gray.opacity(0.3))
-                                                .frame(width: w * 0.22, height: w * 0.22)
-                                                .cornerRadius(10)
                                         }
                                     }
                                 }
-                                
                             }
                         }
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)

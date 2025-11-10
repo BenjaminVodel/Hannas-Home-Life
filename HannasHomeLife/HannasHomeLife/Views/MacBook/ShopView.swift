@@ -41,9 +41,9 @@ struct ShopView: View {
                                     Image(systemName: isFullScreen ?
                                           "arrow.down.right.and.arrow.up.left" :
                                             "arrow.up.left.and.arrow.down.right")
-                                    .resizable()
-                                    .frame(width: w * (100/400), height: h * (40/800))
-                                    .scaleEffect(x: 2.0, y: 1.0)
+                                        .resizable()
+                                        .frame(width: w * (100/400), height: h * (40/800))
+                                        .scaleEffect(x: 2.0, y: 1.0)
                                 }
                                 .position(x: w * (205/400), y: h * (680/800))
                                 
@@ -54,7 +54,7 @@ struct ShopView: View {
                                 } else {
                                     ZStack(alignment: .top) {
                                         ShopGradientView(width: w * (360/400), height: h * (310/800))
-                                        
+
                                         VStack {
                                             VStack {
                                                 Button {
@@ -82,7 +82,7 @@ struct ShopView: View {
                                                         Button { isFullScreen = true } label: {
                                                             Rectangle()
                                                                 .frame(width: 120, height: 50)
-                                                                .foregroundStyle(.green)
+                                                                .foregroundStyle(.gray)
                                                                 .border(.black)
                                                         }
                                                         Text("Happy Deals")
@@ -93,7 +93,7 @@ struct ShopView: View {
                                                         Button { isFullScreen = true } label: {
                                                             Rectangle()
                                                                 .frame(width: 120, height: 50)
-                                                                .foregroundStyle(.green)
+                                                                .foregroundStyle(.gray)
                                                                 .border(.black)
                                                         }
                                                         Text("Happy Dogs")
@@ -147,7 +147,7 @@ struct ShopView: View {
                                         .position(x: w * (160/400), y: h * (258/800))
                                     Image(systemName: "magnifyingglass")
                                         .position(x: w * (200/400), y: h * (258/800))
-                                    
+
                                     Text(dateString)
                                         .position(x: w * (320/400), y: h * (258/800)) 
                                 }

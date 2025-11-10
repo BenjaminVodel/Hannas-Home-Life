@@ -16,6 +16,7 @@ struct NavigatorView: View {
     @EnvironmentObject var animationViewModel: AnimationViewModel
     @EnvironmentObject var outfitViewModel: OutfitViewModel
     @EnvironmentObject var wallPicturesViewModel: WallPicturesViewModel
+    @EnvironmentObject var picturesViewModel: PicturesViewModel
     
     // GPT KI generiert
     init() {
@@ -71,5 +72,6 @@ struct NavigatorView: View {
         .environmentObject(OutfitViewModel())
         .environmentObject(QuestionViewModel())
         .environmentObject(WallPicturesViewModel())
+        .environmentObject(PicturesViewModel())
         .modelContainer(for: ShopItemModel.self, inMemory: true)
 }

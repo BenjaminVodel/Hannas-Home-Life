@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct MacBookView: View {
+    @EnvironmentObject var picturesViewModel: PicturesViewModel
+
     @State private var now = Date()
     
     // Jede sek, Signal an Hauptthread, auch während scrollen, sobald View lädt
@@ -28,10 +30,10 @@ struct MacBookView: View {
                         Image("macBook")
                             .resizable()
                         
-                        Image("chloe")
+                        Image(picturesViewModel.background.isEmpty ? "chloe5" : picturesViewModel.background)
                             .resizable()
                             .scaledToFill()
-                            .opacity(0.4)
+                            .opacity(0.5)
                             .frame(width: 370, height: 320)
                             .clipShape(.rect)
                         
@@ -46,21 +48,32 @@ struct MacBookView: View {
                                 }
                                 VStack {
                                     Image(systemName: "cloud.sun.fill").font(.system(size: 50))
+                                        .foregroundStyle(.red)
                                     Text("Wetter").font(.system(size: 20))
+                                        .foregroundStyle(.red)
+                                        
                                 }
                                 VStack {
                                     Image(systemName: "bubble.left.and.bubble.right.fill").font(.system(size: 50))
+                                        .foregroundStyle(.red)
                                     Text("Slack").font(.system(size: 20))
+                                        .foregroundStyle(.red)
                                 }
                             }
                             HStack(spacing: 60) {
                                 VStack {
-                                    Image(systemName: "photo.on.rectangle.angled").font(.system(size: 50))
+                                    NavigationLink(destination: PicturesView()) {
+                                        Image(systemName: "photo.on.rectangle.angled").font(.system(size: 50))
+                                    }
+                                    .buttonStyle(.plain)
                                     Text("Bilder").font(.system(size: 20))
                                 }
+                                
                                 VStack {
                                     Image(systemName: "music.note.list").font(.system(size: 50))
+                                        .foregroundStyle(.red)
                                     Text("Musik").font(.system(size: 20))
+                                        .foregroundStyle(.red)
                                 }
                                 VStack {
                                     NavigationLink(destination: ShopView()) {
@@ -113,4 +126,5 @@ struct MacBookView: View {
 }
 #Preview {
     MacBookView()
+        .environmentObject(PicturesViewModel())
 }

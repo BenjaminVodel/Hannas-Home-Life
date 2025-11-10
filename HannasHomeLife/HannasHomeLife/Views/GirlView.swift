@@ -115,11 +115,9 @@ struct GirlView: View {
         }
         .onAppear {
             animationViewModel.startBlinking()
-            animationViewModel.startTalking()
         }
         .onDisappear {
             animationViewModel.stopBlinking()
-            animationViewModel.stopTalking()
         }
     }
 }

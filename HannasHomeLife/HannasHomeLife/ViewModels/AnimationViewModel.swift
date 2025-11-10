@@ -32,24 +32,5 @@ class AnimationViewModel: ObservableObject {
         eyeTimer?.invalidate()
         eyeTimer = nil
     }
-    
-    func startTalking() {
-        let randomInterval = Double.random(in: 0.4...1.0)
-        
-        mouthTimer = Timer.scheduledTimer(withTimeInterval: randomInterval, repeats: false) { _ in
-            self.mouthOpen = true
-            
-            let speakingDuration = Double.random(in: 0.2...0.4)
-            Timer.scheduledTimer(withTimeInterval: speakingDuration, repeats: false) { _ in
-                self.mouthOpen = false
-                self.startTalking()
-            }
-        }
-    }
-    
-    func stopTalking() {
-        mouthTimer?.invalidate()
-        mouthTimer = nil
-        mouthOpen = false
-    }
+
 }

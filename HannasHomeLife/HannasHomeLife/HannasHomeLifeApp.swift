@@ -14,6 +14,7 @@ struct HannasHomeLifeApp: App {
     @StateObject private var happysViewModel = HappysViewModel()
     @StateObject private var questionViewModel = QuestionViewModel()
     @StateObject private var wallPicturesViewModel = WallPicturesViewModel()
+    @StateObject private var picturesViewModel = PicturesViewModel()
     @StateObject private var animationViewModel = AnimationViewModel()
     @StateObject private var outfitViewModel: OutfitViewModel
     
@@ -37,6 +38,7 @@ struct HannasHomeLifeApp: App {
                 .environmentObject(animationViewModel)
                 .environmentObject(questionViewModel)
                 .environmentObject(outfitViewModel)
+                .environmentObject(picturesViewModel)
                 .environmentObject(wallPicturesViewModel)
                 .modelContext(container.mainContext)
         }
