@@ -1,5 +1,7 @@
 # Hanna's Home Life - My Learning Playground
 
+<img src=Bildschirmfoto 2025-11-10 um 15.19.44.png/>
+
 ## Beschreibung:
 
 Hanna's Home Life - My Learning Playground ist eine App zur Präsentation aller Themeninhalte, welche ich im Modul für SwiftUI gelernt habe.Unter anderem die Nutzung einer MVVM Struktur. Die Einbindung und Recherche eines API-Calls, sowie das Speichern von Daten mittels SwiftData.
