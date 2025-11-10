@@ -14,7 +14,6 @@ struct PexelsImageModel: Identifiable, Codable {
     let alt: String
     let src: PexelsImageSource
 }
-
 struct PexelsImageSource: Codable {
     let portrait: String
 }

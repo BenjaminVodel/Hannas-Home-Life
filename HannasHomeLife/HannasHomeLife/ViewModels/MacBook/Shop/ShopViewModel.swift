@@ -8,7 +8,7 @@
 import Foundation
 import SwiftData
 
- @MainActor
+@MainActor
 
 class ShopViewModel: ObservableObject {
     
@@ -35,7 +35,5 @@ class ShopViewModel: ObservableObject {
         ShopItemModel(image: "necklace2", previewImage: "necklace2P", category: .necklace),
         ShopItemModel(image: "necklace3", previewImage: "necklace3P", category: .necklace),
         ShopItemModel(image: "necklace4", previewImage: "necklace4P", category: .necklace)
-        
     ]
-    
 }

@@ -8,24 +8,15 @@
 import SwiftUI
 import SwiftData
 
-struct WohnzimmerView: View {
+struct LivingRoomView: View {
+    @Environment(\.modelContext) var context
     @EnvironmentObject var outfitViewModel: OutfitViewModel
     @EnvironmentObject var animationViewModel: AnimationViewModel
     @EnvironmentObject var wallPicturesViewModel: WallPicturesViewModel
-    @Environment(\.modelContext) var context
     
     @State private var isBigPinned = false
     @State private var isMidPinned = false
     @State private var isSmallPinned = false
-    
-    
-    @State private var bigPicture    = "chloe1"
-    @State private var midPicture   = "chloe3"
-    @State private var smallPicture   = "chloe2"
-    
-    let bigPicOption = ["chloe1", "chloe2", "chloe3"]
-    let midPicOption = ["chloe1", "chloe2", "chloe3"]
-    let smallPicOption = ["chloe1", "chloe2", "chloe3"]
     
     var body: some View {
         NavigationStack {
@@ -43,12 +34,10 @@ struct WohnzimmerView: View {
                         .frame(width: 80, height: 65)
                         .position(x: 200, y: 450)
                     
-                    
                     NavigationLink(destination: MacBookView()) {
                         ZStack {
                             SkewedRectangle(leftTop: 10, rightTop: 10, leftBottom: 10, rightBottom: 10)
-                                .fill(Color.white.opacity(0.3))
-                            
+                                .fill(Color.white.opacity(0.0001))
                         }
                         .frame(width: 80, height: 65)
                     }
@@ -63,8 +52,6 @@ struct WohnzimmerView: View {
                         .position(x: 380, y: 480)
                     
                     // --- GIRL  ---
-                    
-                    
                     ZStack {
                         Image(outfitViewModel.selectedBody.image)
                             .resizable()
@@ -91,8 +78,7 @@ struct WohnzimmerView: View {
                     NavigationLink(destination: GirlView()) {
                         ZStack {
                             SkewedRectangle(leftTop: 10, rightTop: 10, leftBottom: 10, rightBottom: 10)
-                                .fill(Color.white.opacity(0.3))
-                            
+                                .fill(Color.white.opacity(0.0001))
                         }
                         .frame(width: 100, height: 450)
                     }
@@ -100,8 +86,7 @@ struct WohnzimmerView: View {
                     .position(x: 95, y: 530)
                     
                     // ---BILDERRAHMEN---
-                    AsyncImage(url: URL(string: wallPicturesViewModel.bigPicture)) { image in
-                        image
+                    AsyncImage(url: URL(string: wallPicturesViewModel.bigPicture)) { image in image
                             .resizable()
                             .scaledToFill()
                     } placeholder: {
@@ -109,15 +94,16 @@ struct WohnzimmerView: View {
                             .resizable()
                             .scaledToFill()
                     }
-                        .frame(width: 86, height: 140)
-                        .opacity(isBigPinned ? 1.0 : 0.8)
-                        .clipShape(.rect)
-                        .scaleEffect(isBigPinned ? 1.2 : 1.0)
-                        .animation(.spring(response: 0.3, dampingFraction: 0.5), value: isBigPinned)
-                        .onTapGesture(count: 2) {
-                            isBigPinned.toggle()
-                        }
-                        .position(x: 211, y: 168)
+                    .frame(width: 86, height: 140)
+                    .opacity(isBigPinned ? 1.0 : 0.8)
+                    .clipShape(.rect)
+                    .scaleEffect(isBigPinned ? 1.2 : 1.0)
+                    .animation(.spring(response: 0.3, dampingFraction: 0.5), value: isBigPinned)
+                    .onTapGesture(count: 2) {
+                        isBigPinned.toggle()
+                    }
+                    .position(x: 211, y: 168)
+                    
                     if isBigPinned {
                         if wallPicturesViewModel.bigPicture != "" {
                             Button("Entfernen") {
@@ -126,10 +112,8 @@ struct WohnzimmerView: View {
                             .buttonStyle(.borderedProminent)
                             .tint(.red)
                             .position(x: 211, y: 240)
-
                         }
                     }
-                
                     
                     AsyncImage(url: URL(string: wallPicturesViewModel.midPicture)) { image in
                         image
@@ -140,15 +124,15 @@ struct WohnzimmerView: View {
                             .resizable()
                             .scaledToFill()
                     }
-                        .frame(width: 40, height: 64)
-                        .opacity(isMidPinned ? 1.0 : 0.8)
-                        .clipShape(.rect)
-                        .scaleEffect(isMidPinned ? 2.1 : 1.0)
-                        .animation(.spring(response: 0.3, dampingFraction: 0.5), value: isMidPinned)
-                        .onTapGesture(count: 2) {
-                            isMidPinned.toggle()
-                        }
-                        .position(x: 115, y: 149)
+                    .frame(width: 40, height: 64)
+                    .opacity(isMidPinned ? 1.0 : 0.8)
+                    .clipShape(.rect)
+                    .scaleEffect(isMidPinned ? 2.1 : 1.0)
+                    .animation(.spring(response: 0.3, dampingFraction: 0.5), value: isMidPinned)
+                    .onTapGesture(count: 2) {
+                        isMidPinned.toggle()
+                    }
+                    .position(x: 115, y: 149)
                     
                     if isMidPinned {
                         if wallPicturesViewModel.midPicture != "" {
@@ -170,15 +154,16 @@ struct WohnzimmerView: View {
                             .resizable()
                             .scaledToFill()
                     }
-                        .frame(width: 30, height: 50)
-                        .opacity(isSmallPinned ? 1.0 : 0.8)
-                        .clipShape(.rect)
-                        .scaleEffect(isSmallPinned ? 3.3 : 1.0)
-                        .animation(.spring(response: 0.3, dampingFraction: 0.5), value: isSmallPinned)
-                        .onTapGesture(count: 2) {
-                            isSmallPinned.toggle()
-                        }
-                        .position(x: 120, y: 237)
+                    .frame(width: 30, height: 50)
+                    .opacity(isSmallPinned ? 1.0 : 0.8)
+                    .clipShape(.rect)
+                    .scaleEffect(isSmallPinned ? 3.3 : 1.0)
+                    .animation(.spring(response: 0.3, dampingFraction: 0.5), value: isSmallPinned)
+                    .onTapGesture(count: 2) {
+                        isSmallPinned.toggle()
+                    }
+                    .position(x: 120, y: 237)
+                    
                     if isSmallPinned {
                         if wallPicturesViewModel.smallPicture != "" {
                             Button("Entfernen") {
@@ -190,7 +175,6 @@ struct WohnzimmerView: View {
                         }
                     }
                     
-
                     // --- TABBAR SICHTSCHUTZ ---
                     Rectangle()
                         .frame(width: 500, height: 80)
@@ -211,9 +195,8 @@ struct WohnzimmerView: View {
         }
     }
 }
-
 #Preview {
-    WohnzimmerView()
+    LivingRoomView()
         .environmentObject(AnimationViewModel())
         .environmentObject(OutfitViewModel())
         .environmentObject(WallPicturesViewModel())

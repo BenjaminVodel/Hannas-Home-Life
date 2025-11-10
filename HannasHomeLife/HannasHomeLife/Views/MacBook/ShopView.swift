@@ -11,11 +11,9 @@ struct ShopView: View {
     @StateObject private var happysViewModel = HappysViewModel()
     
     @State private var isFullScreen = false
-    @State var showAlert: Bool = false
-    
     @State private var now = Date()
-    let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     
+    let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     var dateString: String {
         let formatter = DateFormatter()
         formatter.dateFormat = "HH:mm / dd.MM.yy"
@@ -32,6 +30,7 @@ struct ShopView: View {
                         .resizable()
                         .frame(width: geometry.size.width, height: geometry.size.height)
                         .overlay(alignment: .topLeading) {
+                            
                             GeometryReader { geometry in
                                 let w = geometry.size.width
                                 let h = geometry.size.height
@@ -42,26 +41,21 @@ struct ShopView: View {
                                     Image(systemName: isFullScreen ?
                                           "arrow.down.right.and.arrow.up.left" :
                                             "arrow.up.left.and.arrow.down.right")
-                                        .resizable()
-                                        .frame(width: w * (100/400), height: h * (40/800))
-                                        .scaleEffect(x: 2.0, y: 1.0)
+                                    .resizable()
+                                    .frame(width: w * (100/400), height: h * (40/800))
+                                    .scaleEffect(x: 2.0, y: 1.0)
                                 }
                                 .position(x: w * (205/400), y: h * (680/800))
                                 
                                 if isFullScreen == true {
-                                    
                                     HomepageView()
                                         .environmentObject(happysViewModel)
                                         .frame(width: w, height: h)
                                 } else {
-                                    
                                     ZStack(alignment: .top) {
                                         ShopGradientView(width: w * (360/400), height: h * (310/800))
                                         
-                                        
-                                        
                                         VStack {
-                                            
                                             VStack {
                                                 Button {
                                                     isFullScreen = true
@@ -82,9 +76,6 @@ struct ShopView: View {
                                                         .padding(.bottom, 30)
                                                 }
                                             }
-                                           
-                                            
-                                                
                                             VStack(spacing: 20) {
                                                 HStack(spacing: 40) {
                                                     ZStack {
@@ -141,7 +132,6 @@ struct ShopView: View {
                                     }
                                     .position(x: w * (200/400), y: h * (410/800))
                                     
-                                    
                                     Rectangle()
                                         .foregroundStyle(.gray)
                                         .frame(width: w * (358/400), height: h * (16/800))
@@ -158,12 +148,8 @@ struct ShopView: View {
                                     Image(systemName: "magnifyingglass")
                                         .position(x: w * (200/400), y: h * (258/800))
                                     
-                                    
                                     Text(dateString)
-                                        .position(x: w * (320/400), y: h * (258/800))
-                                    
-                                    
-                                    
+                                        .position(x: w * (320/400), y: h * (258/800)) 
                                 }
                             }
                         }
@@ -174,7 +160,6 @@ struct ShopView: View {
         .onReceive(timer) { now = $0 }
     }
 }
-
 #Preview {
     ShopView()
 }

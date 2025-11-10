@@ -10,5 +10,4 @@ import Foundation
 struct WallPicturesModel: Identifiable {
     let id = UUID()
     var picture: String
-    
 }

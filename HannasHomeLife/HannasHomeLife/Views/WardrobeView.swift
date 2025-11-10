@@ -8,11 +8,11 @@
 import SwiftUI
 import SwiftData
 
-struct KleiderschrankView: View {
+struct WardrobeView: View {
     
+    @Environment(\.modelContext) var context
     @EnvironmentObject var outfitViewModel: OutfitViewModel
     @EnvironmentObject var animationViewModel: AnimationViewModel
-    @Environment(\.modelContext) var context
     
     var body: some View {
         NavigationStack {
@@ -24,8 +24,8 @@ struct KleiderschrankView: View {
                         .resizable()
                     
                     SkewedRectangle(leftTop: 30, rightTop: 50, leftBottom: 30, rightBottom: 15)
-                        .frame(width: 180, height: 400)
-                        .position(x: 165, y: 270)
+                        .frame(width: 180, height: 420)
+                        .position(x: 165, y: 280)
                     
                     // --- BEANIE ---
                     Picker("Hut wählen", selection: $outfitViewModel.selectedBeanie) {
@@ -99,7 +99,6 @@ struct KleiderschrankView: View {
                     
                     // --- OUTFIT BILDER ---
                     ZStack {
-                        
                         Image(outfitViewModel.selectedBody.image)
                             .resizable()
                         Image("head")
@@ -120,6 +119,7 @@ struct KleiderschrankView: View {
                     .scaledToFit()
                     .frame(width: 215)
                     .position(x: 330, y: 520)
+                    
                     // --- TABBAR SICHTSCHUTZ ---
                     Rectangle()
                         .frame(width: 500, height: 80)
@@ -139,12 +139,19 @@ struct KleiderschrankView: View {
         .onDisappear {
             animationViewModel.stopBlinking()
         }
-       
+        
     }
 }
 #Preview {
-    KleiderschrankView()
-        .environmentObject(AnimationViewModel())
-        .environmentObject(OutfitViewModel())
-        .modelContainer(for: ShopItemModel.self, inMemory: true)
+    do {
+        let config = ModelConfiguration(isStoredInMemoryOnly: true)
+        let container = try ModelContainer(for: ShopItemModel.self, configurations: config)
+        let context = container.mainContext
+        return WardrobeView()
+            .environmentObject(AnimationViewModel())
+            .environmentObject(OutfitViewModel(context: context))
+            .modelContainer(container)
+    } catch {
+        fatalError("Preview konnte nicht erstellt werden: \(error)")
+    }
 }

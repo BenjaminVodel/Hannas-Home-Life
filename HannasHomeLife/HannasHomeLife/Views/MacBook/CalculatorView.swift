@@ -7,19 +7,17 @@
 
 import SwiftUI
 
-struct RechnerView: View {
-    
-    @StateObject private var taschenRechnerViewModel = TaschenRechnerViewModel()
+struct CalculatorView: View {
+    @StateObject private var calculatorViewModel = CalculatorViewModel()
     
     @State private var now = Date()
-    let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     
+    let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     var dateString: String {
         let formatter = DateFormatter()
         formatter.dateFormat = "HH:mm / dd.MM.yy"
         return formatter.string(from: now)
     }
-    
     
     var body: some View {
         NavigationStack {
@@ -42,35 +40,33 @@ struct RechnerView: View {
                                     .padding()
                                 
                                 HStack {
-                                    TextField("Startzahl", text: $taschenRechnerViewModel.ersteZahl)
+                                    TextField("Startzahl", text: $calculatorViewModel.firstNumber)
                                         .textFieldStyle(.roundedBorder)
                                         .padding(.horizontal, 4)
                                     
                                     Button("Rechenschritt +") {
-                                        taschenRechnerViewModel.rechnungHinuzfugen()
+                                        calculatorViewModel.addOperation()
                                     }
                                     .buttonStyle(.bordered)
                                 }
-                                
-                                
                                 ScrollView {
                                     VStack {
-                                        ForEach($taschenRechnerViewModel.zahlenOperatoren) { $zahlOperator in
+                                        ForEach($calculatorViewModel.numberOperators) { $numberOperator in
                                             HStack {
-                                                TextField("+,-,*,/", text: $zahlOperator.operatorSymbol)
+                                                TextField("+,-,*,/", text: $numberOperator.operatorSymbol)
                                                     .frame(width: 60)
                                                     .padding(.horizontal, 4)
                                                     .textFieldStyle(.roundedBorder)
                                                 
-                                                TextField("Zahl", text: $zahlOperator.zahl)
+                                                TextField("Zahl", text: $numberOperator.number)
                                                     .textFieldStyle(.roundedBorder)
                                                 
                                                 Button {
-                                                    if let idx = taschenRechnerViewModel.zahlenOperatoren
+                                                    if let idx = calculatorViewModel.numberOperators
                                                         .firstIndex(where: {
-                                                            $0.id == zahlOperator.id
+                                                            $0.id == numberOperator.id
                                                         }) {
-                                                        taschenRechnerViewModel.zahlenOperatoren.remove(at: idx)
+                                                        calculatorViewModel.numberOperators.remove(at: idx)
                                                     }
                                                 } label: {
                                                     Image(systemName: "trash")
@@ -80,17 +76,15 @@ struct RechnerView: View {
                                         }
                                     }
                                 }
-                                
                                 HStack {
                                     Button("Berechnen") {
-                                        taschenRechnerViewModel.berechneErgebnis()
+                                        calculatorViewModel.calculateResult()
                                     }
                                     .buttonStyle(.borderedProminent)
                                     
-                                    Text("Ergebnis: \(taschenRechnerViewModel.ergebnis)")
+                                    Text("Ergebnis: \(calculatorViewModel.result)")
                                         .font(.subheadline)
                                 }
-                                
                                 .padding(.bottom, 4)
                             }
                             .frame(width: 364, height: 320, alignment: .top)
@@ -131,7 +125,6 @@ struct RechnerView: View {
         .onReceive(timer) { now = $0 }
     }
 }
-
 #Preview {
-    RechnerView()
+    CalculatorView()
 }

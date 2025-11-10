@@ -8,12 +8,10 @@
 import SwiftUI
 
 struct MacBookView: View {
-    
     @State private var now = Date()
+    
     // Jede sek, Signal an Hauptthread, auch während scrollen, sobald View lädt
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
-    
-    
     var dateString: String {
         let formatter = DateFormatter()
         formatter.dateFormat = "HH:mm / dd.MM.yy"
@@ -37,16 +35,14 @@ struct MacBookView: View {
                             .frame(width: 370, height: 320)
                             .clipShape(.rect)
                         
-                        
                         VStack(spacing: 50) {
                             HStack(spacing: 60) {
                                 VStack {
-                                    NavigationLink(destination: RechnerView()) {
+                                    NavigationLink(destination: CalculatorView()) {
                                         Image(systemName: "plus.forwardslash.minus").font(.system(size: 50))
                                     }
                                     .buttonStyle(.plain)
                                     Text("Rechner").font(.system(size: 20))
-                                    
                                 }
                                 VStack {
                                     Image(systemName: "cloud.sun.fill").font(.system(size: 50))
@@ -76,13 +72,10 @@ struct MacBookView: View {
                             }
                             
                         }
-                        
                         Rectangle()
                             .foregroundStyle(.gray)
                             .frame(width: 364, height: 20)
                             .position(x: 200, y: 250)
-                        
-                        
                         
                         Image(systemName: "wifi")
                             .position(x: 40, y: 250)
@@ -99,8 +92,6 @@ struct MacBookView: View {
                         Image(systemName: "magnifyingglass")
                             .position(x: 200, y: 250)
                         
-                        
-                        
                         Text(dateString)
                             .position(x: 320, y: 250)
                         
@@ -116,11 +107,10 @@ struct MacBookView: View {
                     .frame(width: 400, height: 800)
                 }
             }
-            //Wenn Signal kommt, bekommt now, neuen Wert
+            // Wenn Signal kommt, bekommt now, neuen Wert
         } .onReceive(timer) { now = $0 }
     }
 }
-
 #Preview {
     MacBookView()
 }

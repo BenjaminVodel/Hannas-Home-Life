@@ -4,7 +4,6 @@
 //
 //  Created by Benjamin Vodel on 07.10.25.
 //
-
 import SwiftUI
 
 struct HomepageView: View {
@@ -15,12 +14,10 @@ struct HomepageView: View {
     @State private var showClothes = false
     @State private var showDeals = false
     @State private var showPictures = false
-    
-    @State private var gutscheinCodeInput = ""
-    
+    @State private var couponCodeInput = ""
     @State private var now = Date()
-    let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     
+    let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     var dateString: String {
         let formatter = DateFormatter()
         formatter.dateFormat = "HH:mm / dd.MM.yy"
@@ -29,12 +26,9 @@ struct HomepageView: View {
     
     var body: some View {
         GeometryReader { geometry in
-            
-            // swiftlint:disable identifier_name 
-            
             let w = geometry.size.width
             let h = geometry.size.height
-            // swiftlint:enable identifier_name
+            
             if showCart {
                 CartView()
             } else if showDogs {
@@ -45,25 +39,21 @@ struct HomepageView: View {
                 HappyPicturesView()
             } else if showClothes {
                 HappyClothesView()
-        } else {
-                
+            } else {
                 ZStack {
                     ShopStatusBarView(dateText: dateString, barColor: .gray)
                         .zIndex(1)
                     ZStack(alignment: .top) {
                         ShopGradientView(width: w * (400/400), height: h * (640/800))
                         
-                        
                         VStack(spacing: h * (30/800)) {
                             HStack {
                                 ZStack {
                                     VStack {
-                                        
                                         Text("Happy Shop")
                                             .foregroundStyle(.yellow)
                                             .font(.system(size: h * (40/800)))
                                             .padding(.top, h * (40/800))
-                                        
                                         
                                         Text("\(happysViewModel.happyPoints) Happys")
                                             .font(.system(size: h * (25/800)))
@@ -79,7 +69,6 @@ struct HomepageView: View {
                                     }
                                 }
                             }
-                            
                             VStack(spacing: h * (40/800)) {
                                 HStack(spacing: w * (40/400)) {
                                     Button {
@@ -88,26 +77,28 @@ struct HomepageView: View {
                                         ZStack {
                                             Rectangle()
                                                 .frame(width: w * (160/400), height: h * (80/800))
-                                                .foregroundStyle(.green)
+                                                .foregroundStyle(.gray)
                                                 .border(.black)
                                             Text("Happy Deals")
                                                 .foregroundStyle(.black)
                                                 .font(.system(size: h * (20/800)))
                                         }
                                     }
+                                    .disabled(true)
                                     Button {
                                         showDogs = true
                                     } label: {
                                         ZStack {
                                             Rectangle()
                                                 .frame(width: w * (160/400), height: h * (80/800))
-                                                .foregroundStyle(.green)
+                                                .foregroundStyle(.gray)
                                                 .border(.black)
                                             Text("Happy Dogs")
                                                 .foregroundStyle(.black)
                                                 .font(.system(size: h * (20/800)))
                                         }
                                     }
+                                    .disabled(true)
                                 }
                                 HStack(spacing: w * (40/400)) {
                                     Button {
@@ -137,26 +128,27 @@ struct HomepageView: View {
                                         }
                                     }
                                 }
-                                
                                 VStack {
                                     ZStack {
-                                        if gutscheinCodeInput.isEmpty {
+                                        if couponCodeInput.isEmpty {
                                             Text("* Gutschein Code *")
                                                 .font(.system(size: h * (30/800)))
                                                 .border(.black)
                                                 .frame(width: w * (300/400), height: h * (20/800))
                                         }
-                                        
-                                        TextField("", text: $gutscheinCodeInput)
+                                        TextField("", text: $couponCodeInput)
                                             .textFieldStyle(.plain)
                                             .font(.system(size: h * (30/800)))
                                             .frame(width: w * (240/400), height: h * (20/800))
                                     }
-                                    
                                     Button("Einlösen") {
-                                        happysViewModel.applyGutschein(code: gutscheinCodeInput)
-                                           gutscheinCodeInput = ""
+                                        happysViewModel.applyCoupon(code: couponCodeInput)
+                                        couponCodeInput = ""
                                     }
+                                    .disabled(
+                                        (couponCodeInput == "Happy" && happysViewModel.coupon1000Used) ||
+                                        (couponCodeInput == "Chloe" && happysViewModel.coupon100Used)
+                                    )
                                     .font(.system(size: h * (34/800)))
                                     .padding(.vertical, h * (40/800))
                                 }
@@ -171,7 +163,6 @@ struct HomepageView: View {
         .onReceive(timer) { now = $0 }
     }
 }
-
 #Preview {
     HomepageView()
         .environmentObject(HappysViewModel())

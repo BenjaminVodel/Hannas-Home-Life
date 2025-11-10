@@ -14,7 +14,6 @@ class WallPicturesViewModel: ObservableObject {
     @AppStorage("midPicture") var midPicture: String = ""
     @AppStorage("bigPicture") var bigPicture: String = ""
     
-    
     func buyPicture(imageURL: String, category: String) {
         switch category {
         case "small":

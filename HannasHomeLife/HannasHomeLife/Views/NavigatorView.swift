@@ -9,13 +9,14 @@ import SwiftUI
 import SwiftData
 
 struct NavigatorView: View {
-    
     @Environment(\.modelContext) private var context
     @EnvironmentObject private var shopViewModel: ShopViewModel
     @EnvironmentObject private var happysViewModel: HappysViewModel
+    @EnvironmentObject var questionViewModel: QuestionViewModel
     @EnvironmentObject var animationViewModel: AnimationViewModel
     @EnvironmentObject var outfitViewModel: OutfitViewModel
     @EnvironmentObject var wallPicturesViewModel: WallPicturesViewModel
+    
     // GPT KI generiert
     init() {
         let appearance = UITabBarAppearance()
@@ -42,13 +43,12 @@ struct NavigatorView: View {
             ZStack {
                 TabView {
                     Tab("Schlafzimmer", systemImage: "house.fill") {
-                        SchlafzimmerView()
+                        BedRoomView()
                     }
                     Tab("Wohnzimmer", systemImage: "house.fill") {
-                        WohnzimmerView()
+                        LivingRoomView()
                     }
                 }
-                
             }
             .onAppear {
                 let savedItems = (try? context.fetch(FetchDescriptor<ShopItemModel>())) ?? []
@@ -63,13 +63,13 @@ struct NavigatorView: View {
         }
     }
 }
-
 #Preview {
     NavigatorView()
         .environmentObject(HappysViewModel())
         .environmentObject(ShopViewModel())
         .environmentObject(AnimationViewModel())
         .environmentObject(OutfitViewModel())
+        .environmentObject(QuestionViewModel())
         .environmentObject(WallPicturesViewModel())
         .modelContainer(for: ShopItemModel.self, inMemory: true)
 }

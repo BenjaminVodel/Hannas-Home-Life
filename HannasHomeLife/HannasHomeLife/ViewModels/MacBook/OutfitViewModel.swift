@@ -31,13 +31,12 @@ class OutfitViewModel: ObservableObject {
     @AppStorage("selectedNecklaceID") private var selectedNecklaceID: String = ""
     
     private let defaultItems: [ShopItemModel] = [
-        ShopItemModel(image: "body1", previewImage: "empty", isBought: true, isEquipped: false, category: .body),
-        ShopItemModel(image: "hair1", previewImage: "empty", isBought: true, isEquipped: false, category: .hair),
-        ShopItemModel(image: "empty", previewImage: "empty", isBought: true, isEquipped: false, category: .glasses),
-        ShopItemModel(image: "empty", previewImage: "empty", isBought: true, isEquipped: false, category: .necklace),
-        ShopItemModel(image: "empty", previewImage: "empty", isBought: true, isEquipped: false, category: .beanie)
+        ShopItemModel(image: "body1", previewImage: "empty", isBought: true, category: .body),
+        ShopItemModel(image: "hair1", previewImage: "empty", isBought: true, category: .hair),
+        ShopItemModel(image: "empty", previewImage: "empty", isBought: true, category: .glasses),
+        ShopItemModel(image: "empty", previewImage: "empty", isBought: true, category: .necklace),
+        ShopItemModel(image: "empty", previewImage: "empty", isBought: true, category: .beanie)
     ]
-    //GPT empfohlen
     
     convenience init() {
         do {
@@ -68,13 +67,10 @@ class OutfitViewModel: ObservableObject {
         loadAvailableItems()
     }
     
-    
-    
     func loadAvailableItems() {
         guard let all = try? context.fetch(FetchDescriptor<ShopItemModel>()) else {
             print(AppError.fetchFailed.rawValue)
             return }
-        
         let allBought = all.filter { $0.isBought }
         
         availableBodies = defaultItems.filter { $0.category == .body } +

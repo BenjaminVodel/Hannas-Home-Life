@@ -8,10 +8,10 @@
 import SwiftUI
 import SwiftData
 
-struct SchlafzimmerView: View {
+struct BedRoomView: View {
+    @Environment(\.modelContext) var context
     @EnvironmentObject var outfitViewModel: OutfitViewModel
     @EnvironmentObject var animationViewModel: AnimationViewModel
-    @Environment(\.modelContext) var context
     
     var body: some View {
         NavigationStack {
@@ -19,29 +19,24 @@ struct SchlafzimmerView: View {
                 Color.black.ignoresSafeArea()
                 
                 ZStack {
-                    // Hintergrund
                     Image("bedRoom")
                         .resizable()
                     
                     // --- KLEIDERSCHRANK ---
-                    
                     SkewedRectangle(leftTop: -38, rightTop: 10, leftBottom: 90, rightBottom: 20)
                         .stroke(Color.yellow.opacity(0.4), lineWidth: 7)
                         .frame(width: 110, height: 350)
                         .position(x: 80, y: 270)
                     
-                    
-                    NavigationLink(destination: KleiderschrankView()) {
+                    NavigationLink(destination: WardrobeView()) {
                         ZStack {
                             SkewedRectangle(leftTop: -30, rightTop: 10, leftBottom: 80, rightBottom: 20)
-                                .fill(Color.white.opacity(0.3))
-                            
+                                .fill(Color.white.opacity(0.0001))
                         }
                         .frame(width: 90, height: 350)
                     }
                     .buttonStyle(.plain)
                     .position(x: 80, y: 270)
-                    
                     
                     // --- TELESKOP ---
                     SkewedRectangle(leftTop: 40, rightTop: 10, leftBottom: 10, rightBottom: 10)
@@ -49,13 +44,10 @@ struct SchlafzimmerView: View {
                         .frame(width: 200, height: 290)
                         .position(x: 280, y: 150)
                     
-                    
-                    
                     NavigationLink(destination: TeleskopView()) {
                         ZStack {
                             SkewedRectangle(leftTop: 40, rightTop: 10, leftBottom: -10, rightBottom: 10)
-                                .fill(Color.white.opacity(0.3))
-                            
+                                .fill(Color.white.opacity(0.0001))
                         }
                         .frame(width: 200, height: 290)
                     }
@@ -89,17 +81,12 @@ struct SchlafzimmerView: View {
                     NavigationLink(destination: GirlView()) {
                         ZStack {
                             SkewedRectangle(leftTop: 10, rightTop: 10, leftBottom: 10, rightBottom: 10)
-                                .fill(Color.white.opacity(0.3))
-                            
+                                .fill(Color.white.opacity(0.0001))
                         }
                         .frame(width: 100, height: 440)
                     }
                     .buttonStyle(.plain)
                     .position(x: 195, y: 530)
-                    
-                    
-                    
-                    
                     
                     // --- TABBAR SICHTSCHUTZ ---
                     Rectangle()
@@ -121,9 +108,8 @@ struct SchlafzimmerView: View {
         }
     }
 }
-
 #Preview {
-    SchlafzimmerView()
+    BedRoomView()
         .environmentObject(AnimationViewModel())
         .environmentObject(OutfitViewModel())
         .modelContainer(for: ShopItemModel.self, inMemory: true)

@@ -9,16 +9,16 @@ import Foundation
 
 @MainActor
 
-class TeleskopViewModel: ObservableObject {
+class TelescopeViewModel: ObservableObject {
     
     @Published var currentIndex: Int = 0
     @Published var images = ["nasaImage1", "nasaImage2", "nasaImage3", "starChloe", "nasaImage4", "nasaImage5", "nasaImage6", "nasaImage7", "nasaImage8", "nasaImage9", "nasaImage10"]
     
-     func nextImage() {
+    func nextImage() {
         currentIndex = (currentIndex + 1) % images.count
     }
-
-     func lastImage() {
+    
+    func lastImage() {
         currentIndex = (currentIndex - 1 + images.count) % images.count
     }
 }

@@ -8,22 +8,19 @@
 import SwiftUI
 
 struct HappyPicturesView: View {
+    @StateObject private var pexelsViewModel = PexelsViewModel()
+    
     @EnvironmentObject private var happysViewModel: HappysViewModel
     @EnvironmentObject var wallPicturesViewModel: WallPicturesViewModel
-    @StateObject private var pexelsViewModel = PexelsViewModel()
-    @StateObject private var nasaViewModel = NasaViewModel()
     
     @State private var showHomepage = false
     @State private var showCart = false
     @State private var showAll = true
     @State private var selectedImageURL: URL?
-    
     @State private var now = Date()
     
     let cols = Array(repeating: GridItem(.flexible(), spacing: 10), count: 3)
-    
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
-    
     var dateString: String {
         let formatter = DateFormatter()
         formatter.dateFormat = "HH:mm / dd.MM.yy"
@@ -41,13 +38,11 @@ struct HappyPicturesView: View {
             } else if showCart {
                 CartView()
             } else {
-                
                 ZStack {
                     ShopStatusBarView(dateText: dateString, barColor: .gray)
                         .zIndex(1)
                     ZStack(alignment: .top) {
                         ShopGradientView(width: w * (400/400), height: h * (640/800))
-                        
                         
                         VStack {
                             Button {
@@ -86,18 +81,14 @@ struct HappyPicturesView: View {
                                 } label: {
                                     Text("Neu laden")
                                         .font(.system(size: 20))
-                                        
                                 }
                             } else {
                                 Button("Zurück zu allen Bildern") {
                                     selectedImageURL = nil
                                 }
                                 .font(.system(size: 20))
-                                
                             }
-
                             if let selectedURL = selectedImageURL {
-                                
                                 VStack {
                                     
                                     AsyncImage(url: selectedURL) { phase in
@@ -131,14 +122,14 @@ struct HappyPicturesView: View {
                                     }
                                     .disabled(selectedImageURL == nil || wallPicturesViewModel.smallPicture == selectedURL.absoluteString)
                                     .buttonStyle(.borderedProminent)
-
+                                    
                                     Button("Mittel") {
                                         happysViewModel.happyPoints -= 10
                                         wallPicturesViewModel.buyPicture(imageURL: selectedURL.absoluteString, category: "mid")
                                     }
                                     .disabled(selectedImageURL == nil || wallPicturesViewModel.midPicture == selectedURL.absoluteString)
                                     .buttonStyle(.borderedProminent)
-
+                                    
                                     Button("Groß") {
                                         happysViewModel.happyPoints -= 10
                                         wallPicturesViewModel.buyPicture(imageURL: selectedURL.absoluteString, category: "big")
@@ -147,9 +138,34 @@ struct HappyPicturesView: View {
                                     .buttonStyle(.borderedProminent)
                                 }
                                 
-                                
+                                if let message = pexelsViewModel.errorMessage {
+                                    VStack(spacing: 12) {
+                                        Text(message)
+                                            .font(.title3)
+                                            .multilineTextAlignment(.center)
+                                            .padding()
+
+                                        Button("Erneut versuchen") {
+                                            Task {
+                                                await pexelsViewModel.loadPics(count: 9)
+                                            }
+                                        }
+                                        .buttonStyle(.borderedProminent)
+                                    }
+                                } else if pexelsViewModel.images.isEmpty {
+                                    VStack(spacing: 12) {
+                                        Text("Keine Bilder gefunden.")
+                                            .font(.title3)
+                                        
+                                        Button("Neu laden") {
+                                            Task {
+                                                await pexelsViewModel.loadPics(count: 9)
+                                            }
+                                        }
+                                        .buttonStyle(.borderedProminent)
+                                    }
+                                }
                             } else {
-                                
                                 TextField("Suchbegriff eingeben", text: $pexelsViewModel.searchTerm)
                                     .textFieldStyle(.roundedBorder)
                                     .padding(.horizontal, 10)
@@ -201,8 +217,6 @@ struct HappyPicturesView: View {
                                 }
                                 
                             }
-                            
-                            
                         }
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                         .padding(.top, h * (20/800))
@@ -216,8 +230,6 @@ struct HappyPicturesView: View {
         }
     }
 }
-
-
 #Preview {
     HappyPicturesView()
         .environmentObject(HappysViewModel())

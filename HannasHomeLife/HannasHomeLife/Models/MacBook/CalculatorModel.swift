@@ -7,8 +7,8 @@
 
 import Foundation
 
-struct TaschenRechnerModel: Identifiable {
+struct CalculatorModel: Identifiable {
     let id = UUID()
     var operatorSymbol: String
-    var zahl: String
+    var number: String
 }

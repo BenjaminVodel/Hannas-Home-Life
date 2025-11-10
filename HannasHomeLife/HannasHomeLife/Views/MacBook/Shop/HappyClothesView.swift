@@ -9,19 +9,16 @@ import SwiftUI
 import SwiftData
 
 struct HappyClothesView: View {
-    @Environment(\.modelContext) private var context
-    @Query private var shopItems: [ShopItemModel]
-    
     @EnvironmentObject private var happysViewModel: HappysViewModel
+    @Environment(\.modelContext) private var context
     
     @State private var showHomepage = false
     @State private var showCart = false
-    
-    
-    
     @State private var now = Date()
-    let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     
+    @Query private var shopItems: [ShopItemModel]
+    
+    let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     var dateString: String {
         let formatter = DateFormatter()
         formatter.dateFormat = "HH:mm / dd.MM.yy"
@@ -39,13 +36,11 @@ struct HappyClothesView: View {
             } else if showCart {
                 CartView()
             } else {
-                
                 ZStack {
                     ShopStatusBarView(dateText: dateString, barColor: .gray)
                         .zIndex(1)
                     ZStack(alignment: .top) {
                         ShopGradientView(width: w * (400/400), height: h * (640/800))
-                        
                         
                         VStack(spacing: h * (30/800)) {
                             ZStack {
@@ -58,11 +53,9 @@ struct HappyClothesView: View {
                                             .font(.system(size: h * (40/800)))
                                             .padding(.top, h * (40/800))
                                     }
-                                    
                                     Text("\(happysViewModel.happyPoints) Happys")
                                         .font(.system(size: h * (25/800)))
                                         .padding(.bottom, h * (4/800))
-                                    
                                     Button {
                                         showCart = true
                                     } label: {
@@ -70,10 +63,8 @@ struct HappyClothesView: View {
                                             .foregroundStyle(.black)
                                             .font(.system(size: h * (50/800)))
                                     }
-                                    
                                     ScrollView {
                                         VStack {
-                                            
                                             Text("Je Beanie \(ClothesItemCategory.beanie.rawValue) Happys")
                                                 .font(.largeTitle)
                                             
@@ -101,6 +92,7 @@ struct HappyClothesView: View {
                                             
                                             Text("Je Haare \(ClothesItemCategory.hair.rawValue) Happys")
                                                 .font(.largeTitle)
+                                            
                                             HStack {
                                                 ForEach(shopItems.filter { $0.category == .hair }) { item in
                                                     Button {
@@ -176,7 +168,6 @@ struct HappyClothesView: View {
                                             Text("Je Body \(ClothesItemCategory.body.rawValue) Happys")
                                                 .font(.largeTitle)
                                             
-                                            
                                             HStack {
                                                 ForEach(shopItems.filter { $0.category == .body }) { item in
                                                     Button {
@@ -199,18 +190,9 @@ struct HappyClothesView: View {
                                                 }
                                             }.padding(4)
                                         }
-                                        
-                                        
                                     }
-                                    
-                                    
-                                    
                                 }
-                                
-                                
                             }
-                            
-                            
                         }
                         .frame(width: w * (376/400), height: h * (620/800), alignment: .top)
                     }
@@ -220,8 +202,6 @@ struct HappyClothesView: View {
         }
     }
 }
-
-
 #Preview {
     HappyClothesView()
         .environmentObject(HappysViewModel())

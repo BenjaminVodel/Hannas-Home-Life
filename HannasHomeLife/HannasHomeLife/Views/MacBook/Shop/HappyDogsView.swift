@@ -13,10 +13,9 @@ struct HappyDogsView: View {
     
     @State private var showHomepage = false
     @State private var showCart = false
-    
     @State private var now = Date()
-    let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     
+    let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     var dateString: String {
         let formatter = DateFormatter()
         formatter.dateFormat = "HH:mm / dd.MM.yy"
@@ -32,13 +31,11 @@ struct HappyDogsView: View {
             if showHomepage {
                 HomepageView()
             } else {
-                
                 ZStack {
                     ShopStatusBarView(dateText: dateString, barColor: .gray)
                         .zIndex(1)
                     ZStack(alignment: .top) {
                         ShopGradientView(width: w * (400/400), height: h * (640/800))
-                        
                         
                         VStack(spacing: h * (30/800)) {
                             HStack {
@@ -52,7 +49,6 @@ struct HappyDogsView: View {
                                                 .font(.system(size: h * (40/800)))
                                                 .padding(.top, h * (40/800))
                                         }
-                                        
                                         Text("\(happysViewModel.happyPoints) Happys")
                                             .font(.system(size: h * (25/800)))
                                             .padding(.bottom, h * (4/800))
@@ -64,7 +60,6 @@ struct HappyDogsView: View {
                                                 .foregroundStyle(.black)
                                                 .font(.system(size: h * (50/800)))
                                         }
-                                        
                                         Text("Dogs")
                                             .font(.largeTitle)
                                     }
@@ -79,9 +74,7 @@ struct HappyDogsView: View {
         }
     }
 }
-    
-    
-    #Preview {
-        HappyDogsView()
-            .environmentObject(HappysViewModel())
-    }
+#Preview {
+    HappyDogsView()
+        .environmentObject(HappysViewModel())
+}

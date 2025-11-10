@@ -11,8 +11,6 @@ import SwiftUI
 class AnimationViewModel: ObservableObject {
     @Published var eyesOpen: Bool = true
     @Published var mouthOpen: Bool = false
-    
-    
     // GPT generiert
     
     private var eyeTimer: Timer?
@@ -37,10 +35,10 @@ class AnimationViewModel: ObservableObject {
     
     func startTalking() {
         let randomInterval = Double.random(in: 0.4...1.0)
-
+        
         mouthTimer = Timer.scheduledTimer(withTimeInterval: randomInterval, repeats: false) { _ in
             self.mouthOpen = true
-
+            
             let speakingDuration = Double.random(in: 0.2...0.4)
             Timer.scheduledTimer(withTimeInterval: speakingDuration, repeats: false) { _ in
                 self.mouthOpen = false

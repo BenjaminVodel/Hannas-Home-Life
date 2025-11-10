@@ -8,31 +8,24 @@
 import SwiftUI
 
 struct TeleskopView: View {
-    @StateObject private var teleskopViewModel = TeleskopViewModel()
-    @State var emptyImage = "empty"
-    private var isEmpty = false
+    @StateObject private var telescopeViewModel = TelescopeViewModel()
     
-    
-
     var body: some View {
         GeometryReader { geo in
             let w = geo.size.width
             let h = geo.size.height
             let size = min(w, h)
-            
             let rimOuter = size * 1.7
             let rimInner = size * 1.35
             let rimWidth = rimOuter - rimInner
             let contentOffsetX = w * -0.34
-
+            
             ZStack {
                 Color.black.ignoresSafeArea()
-// MARK: GPT generiertes Okular-Design + Hilfsfunktionen
+                // MARK: GPT generiertes Okular-Design + Hilfsfunktionen
                 VStack(spacing: h * -0.1) {
-                    
-
                     ZStack {
-                        Image(isEmpty ? emptyImage : teleskopViewModel.images[teleskopViewModel.currentIndex])
+                        Image(telescopeViewModel.images[telescopeViewModel.currentIndex])
                             .resizable()
                             .scaledToFill()
                             .frame(width: rimInner, height: rimInner)
@@ -42,7 +35,7 @@ struct TeleskopView: View {
                                     .strokeBorder(Color.white.opacity(0.28), lineWidth: size * 0.008)
                             )
                             .shadow(color: .black.opacity(0.9), radius: size * 0.15)
-
+                        
                         Circle()
                             .strokeBorder(
                                 LinearGradient(
@@ -74,14 +67,14 @@ struct TeleskopView: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .center)
                     .offset(x: contentOffsetX)
-
+                    
                     HStack(spacing: w * 0.25) {
-                        Button(action: teleskopViewModel.lastImage) {
+                        Button(action: telescopeViewModel.lastImage) {
                             Image(systemName: "chevron.left.circle.fill")
                                 .font(.system(size: size * 0.12, weight: .bold))
                         }
-
-                        Button(action: teleskopViewModel.nextImage) {
+                        
+                        Button(action: telescopeViewModel.nextImage) {
                             Image(systemName: "chevron.right.circle.fill")
                                 .font(.system(size: size * 0.12, weight: .bold))
                         }
@@ -97,7 +90,6 @@ struct TeleskopView: View {
         }
     }
 }
-
 #Preview {
     TeleskopView()
 }
