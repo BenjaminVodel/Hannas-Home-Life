@@ -1,6 +1,6 @@
 # Hanna's Home Life - My Learning Playground
 
-<img src="Bildschirmfoto 2025-11-10 um 15.19.44.png"/>
+<img src="Img/Bildschirmfoto 2025-11-10 um 15.19.44.png"/>
 
 ## Beschreibung:
 
