@@ -1,6 +1,6 @@
 # Hanna's Home Life - My Learning Playground
 
-<img src="Img/ReadMe Intro.png"/>
+<img src="Img/ReadMeIntro.png"/>
 
 ## Beschreibung:
 
