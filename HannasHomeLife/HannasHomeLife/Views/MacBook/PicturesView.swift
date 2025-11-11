@@ -107,8 +107,7 @@ struct PicturesView: View {
                     .frame(width: 400, height: 800)
                 }
             }
-        }
-        .onReceive(timer) { now = $0 }
+        } .onReceive(timer) { now = $0 }
     }
 }
 #Preview {

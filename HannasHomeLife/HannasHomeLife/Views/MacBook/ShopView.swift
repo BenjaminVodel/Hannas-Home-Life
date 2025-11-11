@@ -156,8 +156,7 @@ struct ShopView: View {
                         .frame(width: geometry.size.width, height: geometry.size.height)
                 }
             }
-        }
-        .onReceive(timer) { now = $0 }
+        } .onReceive(timer) { now = $0 }
     }
 }
 #Preview {

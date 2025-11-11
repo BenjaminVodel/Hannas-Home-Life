@@ -71,7 +71,7 @@ struct HappyDogsView: View {
                     .position(x: w * (200/400), y: h * (320/800))
                 }
             }
-        }
+        } .onReceive(timer) { now = $0 }
     }
 }
 #Preview {

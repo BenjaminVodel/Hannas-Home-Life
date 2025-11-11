@@ -131,7 +131,7 @@ struct HomepageView: View {
                                 VStack {
                                     ZStack {
                                         if couponCodeInput.isEmpty {
-                                            Text("* Gutschein Code *")
+                                            Text("* Code *")
                                                 .font(.system(size: h * (30/800)))
                                                 .border(.black)
                                                 .frame(width: w * (300/400), height: h * (20/800))
@@ -139,7 +139,8 @@ struct HomepageView: View {
                                         TextField("", text: $couponCodeInput)
                                             .textFieldStyle(.plain)
                                             .font(.system(size: h * (30/800)))
-                                            .frame(width: w * (240/400), height: h * (20/800))
+                                            .frame(width: w * (200/400), height: h * (20/800))
+                                            .position(x: w * 0.62, y: h * 0.01)
                                     }
                                     Button("Einlösen") {
                                         happysViewModel.applyCoupon(code: couponCodeInput)
@@ -159,8 +160,7 @@ struct HomepageView: View {
                     .position(x: w * (200/400), y: h * (320/800))
                 }
             }
-        }
-        .onReceive(timer) { now = $0 }
+        } .onReceive(timer) { now = $0 }
     }
 }
 #Preview {

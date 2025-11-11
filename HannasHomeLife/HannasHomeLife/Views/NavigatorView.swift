@@ -18,7 +18,7 @@ struct NavigatorView: View {
     @EnvironmentObject var wallPicturesViewModel: WallPicturesViewModel
     @EnvironmentObject var picturesViewModel: PicturesViewModel
     
-    // GPT KI generiert
+    //MARK: GPT KI generiert
     init() {
         let appearance = UITabBarAppearance()
         appearance.configureWithOpaqueBackground()

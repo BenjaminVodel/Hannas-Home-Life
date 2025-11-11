@@ -205,10 +205,9 @@ struct HappyPicturesView: View {
                     .task {
                         await pexelsViewModel.loadPics(count: 9)
                     }
-                    .onReceive(timer) { now = $0 }
                 }
             }
-        }
+        } .onReceive(timer) { now = $0 }
     }
 }
 #Preview {
