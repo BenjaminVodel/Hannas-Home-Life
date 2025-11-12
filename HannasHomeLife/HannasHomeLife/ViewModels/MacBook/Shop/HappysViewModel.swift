@@ -22,7 +22,7 @@ class HappysViewModel: ObservableObject {
         if code == "Happy" && !coupon1000Used {
             happyPoints += 1000
             coupon1000Used = true
-        } else if code == "Chloe" && !coupon100Used {
+        } else if code == "StarChloe" && !coupon100Used {
             happyPoints += 100
             coupon100Used = true
         }
