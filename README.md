@@ -4,11 +4,40 @@
 
 ## Beschreibung:
 
-Hanna's Home Life - My Learning Playground ist eine App zur Präsentation aller Themeninhalte, welche ich im Modul für SwiftUI gelernt habe.Unter anderem die Nutzung einer MVVM Struktur. Die Einbindung und Recherche eines API-Calls, sowie das Speichern von Daten mittels SwiftData.
+# Das App Design
+Das App-Design selbst orientiert sich stark am Anime Design, in welchem man durch verschiedene Räume navigieren kann um darin offensichtliche und auch weniger Offensichtliche Funktionen zu nutzen, wie Beispielsweise das spielerische verdienen einer fiktiven Währung, mit welcher man die VP (Virtual Person) und die Räumlichkeiten visuell anpassen kann.
 
-Das App-Design selbst orientiert sich stark am Anime Design, in welchem man durch verschiedene Räume navigieren kann um darin offensichtliche und auch weniger Offensichtliche Funktionen zu nutzen, wie Beispielsweise das spielerische verdienen einer fiktiven Währung, mit welcher man die NPC und die Räumlichkeiten visuell anpassen kann. Die Währung selbst wird über Aufgaben, welche einem die NPC aufträgt, erworben. 
+  <details><summary> Screenshot zu den Räumlichkeiten </summary>
+  <img src="Img/WohnzimmerScreen.png"/>
+  </details>
 
-Eine Stichpunktartige Auflistung, mit kurzer Beschreibung zu den App-Funktionen, folgt unter der Sektion Features.
+# Die Virtuelle Person - Hanna
+Hanna ist die VP in dieser App und ist wie bereits erwähnt, die umfangreich anpassbare Hauptperson in HHL. Die Erstellung von Hanna, sowie die kosmetischen Anpassung war eine Aufwendige Arbeit im Design Tool, Figma. 
+
+
+
+# Die Währung
+ Die Währung in HHL sind "Happys". Diese werden über Aufgaben welche Hanna einem aufträgt, erworben. Beziehungsweise kann man sie über einen versteckten Code in der App, erhalten.
+
+ <details><summary> Screenshot zum Verdienst von Happys </summary>
+  <img src="Img/QuizScreen.png"/>
+  </details>
+ 
+ 
+# Der Shop 
+Der Happy Shop ist der zentrale Punkt um neue Kleidung für Hanna zu kaufen, die Wohnung einzurichten oder aber auch um Belohnungen für Chloe zu erwerben, dies war allerdings ein geplantes Feature, für welches die Zeit nicht mehr gereicht hat, dazu im Abschnitt "Geplante Features", mehr.
+
+ <details><summary> Screenshot zum HappyShop </summary>
+  <img src="Img/ShopScreen.png"/>
+  </details>
+
+# Der Kleiderschrank
+Der Kleiderschrank ist eine, über die Räumlichkeiten, erreichbare View in welcher es möglich ist, Hanna mit erworbenen Kleidungsstücken visuell anzupassen, darunter Haare, Brillen, Mützen und weitere kosmetische Artikel.
+
+ <details><summary> Screenshot zum Kleiderschrank </summary>
+  <img src="Img/KleiderschrankScreen.png"/>
+  </details>
+
 
 # Features:
 
@@ -38,38 +67,3 @@ Eine Stichpunktartige Auflistung, mit kurzer Beschreibung zu den App-Funktionen,
 - Erweitere Nutzung von API's
 - (weitere Bonus Funktionen)
 
-## Description:
-
-Hanna’s Home Life – My Learning Playground is an app created to showcase all the topics I have learned in the SwiftUI module. This includes working with an MVVM structure, implementing and researching API calls, as well as storing data using SwiftData.
-
-The app design is strongly inspired by anime aesthetics, allowing users to navigate through different rooms and explore both obvious and less obvious features. For example, players can earn a fictional currency through playful interactions, which can then be used to visually customize NPCs and their surroundings. The currency itself is acquired by completing tasks assigned by NPCs.
-
-A bullet-point overview with short descriptions of the app’s features can be found in the Features section below.
-
-# Features:
-
-## Primary App Features:
-
-- Multiple views (at least 3) to demonstrate my skills in navigation, whether through tabs, NavigationLinks, or buttons/swipe actions.  
-- Integration of SwiftData for local storage of data such as images and NPC tasks.  
-- One or more API calls to show that I can read, understand, and implement documentation into the app.  
-- Handling and displaying errors that may occur during API calls or other asynchronous functions, in order to demonstrate crash prevention and proper error handling.
-  
- ## Secondary App Features:
-
-- Visually customizable NPCs and environments  
-- Interactive objects highlighted with colors  
-- Integration of date and time  
-- NPC tasks that reward players with a fictional currency  
-- Playful, simple learning effects in areas such as coding or math  
-- Simple animations for NPCs and objects, with effects like enlarging, moving, or visual changes  
-- Use of helper functions and, if applicable, repositories organized in corresponding folders  
-- A shop for purchasing cosmetic items
-
-## Reserved Bonus App Features:
-
-- Multilingual display of texts, both in the UI and in NPC dialogue output  
-- Mini-game on the "MacBook"  
-- Extended data storage using Firebase  
-- Advanced use of APIs  
-- (additional bonus features)
