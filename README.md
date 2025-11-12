@@ -4,6 +4,15 @@
 
 ## Beschreibung:
 
+# Tech: 
+- Swift UI
+- Swift Data
+- Figma
+- URL Session
+- API (Pexels)
+- MVVM Architektur
+
+
 # Das App Design
 Das App-Design orientiert sich stark am Anime-Stil, in welchem man durch verschiedene Räume navigieren kann, um darin offensichtliche und auch weniger offensichtliche Funktionen zu entdecken.
 Beispielsweise kann man durch das spielerische Verdienen einer fiktiven Währung die virtuelle Person (VP) und die Räumlichkeiten visuell anpassen.
