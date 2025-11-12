@@ -148,7 +148,7 @@ struct HomepageView: View {
                                     }
                                     .disabled(
                                         (couponCodeInput == "Happy" && happysViewModel.coupon1000Used) ||
-                                        (couponCodeInput == "Chloe" && happysViewModel.coupon100Used)
+                                        (couponCodeInput == "StarChloe" && happysViewModel.coupon100Used)
                                     )
                                     .font(.system(size: h * (34/800)))
                                     .padding(.vertical, h * (40/800))

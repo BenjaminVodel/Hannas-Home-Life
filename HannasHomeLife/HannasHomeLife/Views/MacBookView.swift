@@ -40,6 +40,7 @@ struct MacBookView: View {
                         VStack(spacing: 50) {
                             HStack(spacing: 60) {
                                 VStack {
+                                    // ---CALCULTOR VIEW---
                                     NavigationLink(destination: CalculatorView()) {
                                         Image(systemName: "plus.forwardslash.minus").font(.system(size: 50))
                                     }
@@ -49,18 +50,23 @@ struct MacBookView: View {
                                 VStack {
                                     Image(systemName: "cloud.sun.fill").font(.system(size: 50))
                                         .foregroundStyle(.red)
+                                        .opacity(0.6)
                                     Text("Wetter").font(.system(size: 20))
                                         .foregroundStyle(.red)
+                                        .opacity(0.6)
                                         
                                 }
                                 VStack {
                                     Image(systemName: "bubble.left.and.bubble.right.fill").font(.system(size: 50))
                                         .foregroundStyle(.red)
+                                        .opacity(0.6)
                                     Text("Slack").font(.system(size: 20))
                                         .foregroundStyle(.red)
+                                        .opacity(0.6)
                                 }
                             }
                             HStack(spacing: 60) {
+                                // ---PICTURES VIEW---
                                 VStack {
                                     NavigationLink(destination: PicturesView()) {
                                         Image(systemName: "photo.on.rectangle.angled").font(.system(size: 50))
@@ -72,9 +78,12 @@ struct MacBookView: View {
                                 VStack {
                                     Image(systemName: "music.note.list").font(.system(size: 50))
                                         .foregroundStyle(.red)
+                                        .opacity(0.6)
                                     Text("Musik").font(.system(size: 20))
                                         .foregroundStyle(.red)
+                                        .opacity(0.6)
                                 }
+                                // ---SHOP VIEW---
                                 VStack {
                                     NavigationLink(destination: ShopView()) {
                                         Image(systemName: "cart.fill").font(.system(size: 50))

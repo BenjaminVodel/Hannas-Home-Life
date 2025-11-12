@@ -11,7 +11,7 @@ import SwiftUI
 class AnimationViewModel: ObservableObject {
     @Published var eyesOpen: Bool = true
     @Published var mouthOpen: Bool = false
-    // GPT generiert
+    // MARK: GPT Hilfe
     
     private var eyeTimer: Timer?
     private var mouthTimer: Timer?
@@ -19,9 +19,9 @@ class AnimationViewModel: ObservableObject {
     func startBlinking() {
         let randomInterval: Double = Double.random(in: 2.5...6.0)
         
-        eyeTimer = Timer.scheduledTimer(withTimeInterval: randomInterval, repeats: false) { _ in
+        eyeTimer = Timer.scheduledTimer(withTimeInterval: randomInterval, repeats: false) { timer in
             self.eyesOpen = false
-            Timer.scheduledTimer(withTimeInterval: 0.2, repeats: false) { _ in
+            Timer.scheduledTimer(withTimeInterval: 0.2, repeats: false) { timer in
                 self.eyesOpen = true
                 self.startBlinking()
             }

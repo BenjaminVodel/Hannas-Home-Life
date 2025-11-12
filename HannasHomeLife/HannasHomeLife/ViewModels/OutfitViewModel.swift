@@ -38,6 +38,8 @@ class OutfitViewModel: ObservableObject {
         ShopItemModel(image: "empty", previewImage: "empty", isBought: true, category: .beanie)
     ]
     
+    // MARK: GPT Hilfe
+    
     convenience init() {
         do {
             let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
